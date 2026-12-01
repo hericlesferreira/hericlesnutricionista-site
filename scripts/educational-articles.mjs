@@ -153,7 +153,9 @@ const articleLinks = (current) => articles.filter(a => a.slug !== current).map(a
 function renderArticleAuthor() {
   return '<section class="article-author-home">'+
     '<div class="article-author-home__media" aria-hidden="true"><img src="/img/quem-sou-eu.webp" alt="" loading="lazy" decoding="async"></div>'+
-    '<div class="svc-wrap article-author-home__inner"><div class="article-author-home__text">'+
+    '<div class="svc-wrap article-author-home__inner">'+
+      '<div class="article-author-home__mobile-avatar" aria-hidden="true"><img src="/img/perfil-hericles-nutricionista.jpg" alt="" loading="lazy" decoding="async"></div>'+
+      '<div class="article-author-home__text">'+
       '<p class="svc-kicker">Quem sou eu</p>'+
       '<h2>Atuação em <span>metabolismo, emagrecimento e hipertrofia</span></h2>'+
       '<p>Sou Hericles Ferreira, nutricionista em Joinville/SC, formado pela Católica-SC e pós-graduado em Metabolismo e Emagrecimento pela Faculdade Uniguaçu.</p>'+
