@@ -961,6 +961,41 @@ a:focus-visible,summary:focus-visible,.svc-button:focus-visible,.svc-outline:foc
 @media(max-width:620px){.articles-index-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-18px;scrollbar-width:none}.articles-index-filters::-webkit-scrollbar{display:none}.articles-index-filter{flex:0 0 auto}}
 
 
+/* Imagens importadas do Blogger: nunca podem escapar da coluna de leitura */
+.blogger-article,
+.blogger-article * {
+  box-sizing:border-box;
+}
+.blogger-article .separator {
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  overflow:hidden;
+}
+.blogger-article .separator > a {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.blogger-article img {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin:24px auto!important;
+  object-fit:contain;
+}
+.blogger-article p,
+.blogger-article div,
+.blogger-article span,
+.blogger-article a {
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
 /* Template único de artigos */
 .article-hero{padding-top:clamp(52px,6vw,82px);padding-bottom:clamp(40px,5vw,62px)}
 .article-hero .svc-breadcrumb{margin-bottom:24px}
