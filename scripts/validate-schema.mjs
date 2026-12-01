@@ -14,6 +14,7 @@ const pages = [
   'sobre-hericles-ferreira',
   'artigos',
   'artigos/como-emagrecer-sem-passar-fome',
+  'artigos/mounjaro-pode-tomar-leite-maionese-ozempic',
   'artigos/como-perder-gordura-sem-perder-massa-muscular',
   'artigos/porque-parei-de-emagrecer-mesmo-fazendo-dieta',
   ...(Array.isArray(bloggerPosts) ? bloggerPosts.map(post => 'artigos/' + post.slug) : []),
