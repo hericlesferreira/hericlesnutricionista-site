@@ -17,45 +17,7 @@ const sanitizeBloggerHtml = (html = '') => String(html)
   .replace(/javascript:/gi, '')
   .replace(/<(?:p|div|h[1-6]|span)[^>]*>\s*(?:<[^>]+>)*\s*ARTIGO\s+E\s+ORIENTA(?:Ç|C)(?:ÕES|OES)\s+PR(?:Á|A)TICAS\s*(?:<\/[^>]+>)*\s*<\/(?:p|div|h[1-6]|span)>/gi, '')
   .replace(/<a[^>]*>\s*(?:<[^>]+>)*\s*QUERO\s+ACOMPANHAMENTO\s+NUTRICIONAL\s*(?:<\/[^>]+>)*\s*<\/a>/gi, '')
-const milkAndMayo = {
-  slug: 'mounjaro-pode-tomar-leite-maionese-ozempic',
-  nav: 'Leite e maionese com Mounjaro e Ozempic',
-  title: 'Quem toma Mounjaro pode tomar leite? E qual maionese escolher?',
-  description: 'Pode tomar leite usando Mounjaro? Veja quando testar leite desnatado ou sem lactose e como escolher maionese usando Ozempic ou Mounjaro.',
-  published: '2026-12-01',
-  summary: 'Sim, quem usa Mounjaro (tirzepatida) pode tomar leite se tolera bem a bebida e não tem uma restrição individual. E se a dúvida é qual maionese escolher usando Ozempic (semaglutida) ou Mounjaro, comece pela porção e pela tolerância. Se refeições mais gordurosas pioram seu enjoo ou a sensação de estômago cheio, uma versão com menos gordura por porção pode ser mais confortável.',
-  sections: [
-    ['Pode tomar leite usando Mounjaro?', [
-      'Pode. A bula do Mounjaro injetável permite aplicar a medicação com ou sem refeições. Se o seu café com leite cai bem, ele pode continuar na rotina, inclusive no dia da aplicação.',
-      'Se um copo grande de leite integral dá enjoo ou deixa você estufado, experimente uma porção menor. Se o desconforto aparece também com outras refeições gordurosas, vale testar leite semidesnatado ou desnatado. Mude uma coisa por vez para perceber o que faz diferença.'
-    ]],
-    ['Leite desnatado ou sem lactose: qual faz sentido?', [
-      'Desnatado tem menos gordura. Sem lactose ajuda a lidar com a lactose e também pode ser integral. Se você já tem intolerância à lactose, pode seguir com a opção sem lactose que costuma tolerar. Se gases, distensão ou diarreia se repetem depois de leite e derivados, vale avaliar a causa antes de cortar o grupo inteiro.',
-      'Alergia à proteína do leite é outra situação. Leite de vaca sem lactose continua contendo as proteínas do leite e deve ser evitado por quem tem essa alergia.'
-    ]],
-    ['Qual é a melhor maionese para quem usa Ozempic ou Mounjaro?', [
-      'Se você come um pouco de maionese tradicional e se sente bem, ela pode caber na refeição. Em um sanduíche, por exemplo, experimente uma camada fina. A quantidade de molho e a gordura do prato inteiro podem influenciar como você se sente.',
-      'Se a maionese costuma pesar, compare a gordura total por 100 g no rótulo de duas opções e use uma porção pequena da que tiver menos gordura. Algumas versões light podem servir para esse teste. O rótulo ajuda a escolher, porque o teor varia entre produtos.',
-      'Se quiser um molho cremoso, misture iogurte natural com limão e ervas. Use iogurte sem lactose se for a versão que você tolera. Se o sanduíche com maionese, bacon e fritas deu enjoo, vale observar a refeição inteira antes de culpar só a maionese.'
-    ]],
-    ['Quando conversar com quem acompanha seu tratamento?', [
-      'Náusea, vômitos, diarreia e constipação podem ocorrer durante o tratamento. Se o mal-estar persiste ou atrapalha sua alimentação e hidratação, fale com quem prescreveu o medicamento. Se houver vômitos repetidos com dificuldade para manter líquidos ou dor abdominal forte e persistente, procure atendimento médico. Mudanças de dose devem ser orientadas pelo prescritor.'
-    ]]
-  ],
-  faqs: [],
-  refs: [
-    ['Bula do paciente: Mounjaro (tirzepatida)', 'https://bula-anvisa.s3.sa-east-1.amazonaws.com/112600202_paciente.pdf'],
-    ['Bula do paciente: Ozempic (semaglutida)', 'https://bula-anvisa.s3.sa-east-1.amazonaws.com/117660036_paciente.pdf'],
-    ['Consenso clínico sobre efeitos gastrointestinais com agonistas do receptor GLP-1', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9821052/']
-  ],
-  relatedArticle: {
-    href: '/artigos/alimentacao-mounjaro-ozempic-tirzepatida/',
-    label: 'Como organizar a alimentação durante o uso de Mounjaro ou Ozempic'
-  }
-}
-
 export const articles = [
-  milkAndMayo,
   {
     slug: 'como-emagrecer-sem-passar-fome',
     nav: 'Emagrecer sem fome',
@@ -229,16 +191,11 @@ function shell(head, content) {
 }
 function render(article) {
   const url = base + linked(article)
-  const published = article.published ?? '2026-11-23'
-  const displayDate = published.split('-').reverse().join('/')
-  const related = article.relatedArticle
-    ? '<p>Leia também <a href="'+article.relatedArticle.href+'">'+esc(article.relatedArticle.label)+'</a>.</p>'
-    : ''
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type':'Article','@id':url+'#article',headline:article.title,description:article.description,inLanguage:'pt-BR',
-        author: {'@id':author},publisher:{'@id':base+'/#business'},datePublished:published,dateModified:published,
+        author: {'@id':author},publisher:{'@id':base+'/#business'},datePublished:'2026-11-23',dateModified:'2026-11-23',
         image:img, mainEntityOfPage:{'@id':url+'#webpage'}},
       { '@type':'WebPage','@id':url+'#webpage',url,name:article.title,inLanguage:'pt-BR',description:article.description,
         isPartOf:{'@id':base+'/#website'},about:{'@id':author},breadcrumb:{'@id':url+'#breadcrumbs'}},
@@ -266,8 +223,8 @@ function render(article) {
     '<section class="svc-hero article-hero"><div class="svc-wrap svc-narrow"><nav class="svc-breadcrumb" aria-label="Caminho de navegação"><a href="/">Início</a> / <a href="/artigos/">Artigos</a> / '+esc(article.nav)+'</nav>'+
     '<p class="svc-eyebrow">Artigo educativo · Nutrição baseada em evidências</p><h1>'+esc(article.title)+'</h1>'+
     '<div class="svc-author-mini"><img src="/img/hericles-ferreira-retrato-perfil.webp" alt="Retrato profissional de Hericles Ferreira" width="82" height="82" decoding="async">'+
-    '<p><strong><a href="/sobre-hericles-ferreira/">Hericles Ferreira</a></strong><br>Nutricionista, CRN-10 12284 · Pós-graduado em Metabolismo e Emagrecimento<br><small>Publicado em '+displayDate+'</small></p></div></div></section>'+
-    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article"><p>'+esc(article.summary)+'</p></div>'+sections+related+'</div></section>'+
+    '<p><strong><a href="/sobre-hericles-ferreira/">Hericles Ferreira</a></strong><br>Nutricionista, CRN-10 12284 · Pós-graduado em Metabolismo e Emagrecimento<br><small>Publicado em 23/11/2026</small></p></div></div></section>'+
+    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article"><p>'+esc(article.summary)+'</p></div>'+sections+'</div></section>'+
     '<section class="svc-section svc-muted article-references"><div class="svc-wrap svc-narrow"><p class="svc-kicker">Referências</p><h2>Referências utilizadas</h2><p>Conteúdo educativo de Hericles Ferreira, CRN-10 12284. As orientações gerais não substituem avaliação nutricional ou médica individual. Não há garantia de resultados específicos.</p><ul class="ed-references">'+refMarkup(article.refs)+'</ul></div></section>'+
     renderArticleAuthor()+
     renderArticleCta()+
@@ -328,14 +285,6 @@ function renderIndex(){
     '<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'
 
   const strategic = [
-    {
-      href: linked(milkAndMayo),
-      category: 'Emagrecimento',
-      title: milkAndMayo.title,
-      description: milkAndMayo.description,
-      image,
-      alt: 'Hericles Ferreira, nutricionista'
-    },
     {
       href:'/artigos/como-emagrecer-sem-passar-fome/',
       category:'Emagrecimento',
