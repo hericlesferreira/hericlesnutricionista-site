@@ -140,8 +140,8 @@ export const articles = [
       ['Physiology of the weight-loss plateau, 2024','https://pubmed.ncbi.nlm.nih.gov/38644683/'],
       ['Management of Weight Loss Plateau, NCBI Bookshelf','https://www.ncbi.nlm.nih.gov/books/NBK576400/']
     ],
-    relatedService: '/acompanhamento-nutricional/',
-    relatedLabel: 'Conhecer o acompanhamento nutricional'
+    relatedService: '/nutricionista-emagrecimento-joinville/',
+    relatedLabel: 'Conhecer o acompanhamento para emagrecimento em Joinville'
   }
 ]
 
@@ -226,7 +226,7 @@ function render(article) {
     '<p class="svc-eyebrow">Artigo educativo · Nutrição baseada em evidências</p><h1>'+esc(article.title)+'</h1>'+
     '<div class="svc-author-mini"><img src="/img/hericles-ferreira-retrato-perfil.webp" alt="Retrato profissional de Hericles Ferreira" width="82" height="82" decoding="async">'+
     '<p><strong><a href="/sobre-hericles-ferreira/">Hericles Ferreira</a></strong><br>Nutricionista, CRN-10 12284 · Pós-graduado em Metabolismo e Emagrecimento<br><small>Publicado em 23/11/2026</small></p></div></div></section>'+
-    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article"><p>'+esc(article.summary)+'</p></div>'+sections+'</div></section>'+
+    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article"><p>'+esc(article.summary)+'</p></div>'+sections+'<p><a class="svc-more-link" href="'+esc(article.relatedService)+'">'+esc(article.relatedLabel)+'</a></p></div></section>'+
     '<section class="svc-section svc-muted article-references"><div class="svc-wrap svc-narrow"><p class="svc-kicker">Referências</p><h2>Referências utilizadas</h2><p>Conteúdo educativo de Hericles Ferreira, CRN-10 12284. As orientações gerais não substituem avaliação nutricional ou médica individual. Não há garantia de resultados específicos.</p><ul class="ed-references">'+refMarkup(article.refs)+'</ul></div></section>'+
     renderArticleAuthor()+
     renderArticleCta()+
