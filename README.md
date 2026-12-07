@@ -15,12 +15,19 @@ npm run build
 
 Os arquivos finais ficam na pasta `dist/`.
 
-## Deploy no Vercel (recomendado)
+## Deploy no Cloudflare Workers
 
-1. Suba o projeto no GitHub
-2. Acesse [vercel.com](https://vercel.com) → Import project
-3. Selecione o repositório → Vercel detecta Vite automaticamente
-4. Clique em **Deploy** ✅
+Conecte este repositório a um Worker chamado `hericlesnutricionista-site` em Workers Builds.
+
+- Branch de produção: `main`
+- Build: `npm run build`
+- Deploy: `npx --yes cf@1.0.0-rc.8 deploy ./dist`
+
+Antes de alterar o DNS, teste a URL do Worker. Confira a home, os serviços, os
+artigos, `/robots.txt` e `/sitemap.xml`. Uma URL inexistente deve retornar 404.
+Depois vincule `www.nutrihericles.com.br` e `nutrihericles.com.br` como domínios
+personalizados do mesmo Worker. O domínio canônico do sitemap é a versão com
+`www`. O workflow do Blogger atualiza a `main` às 6h de Brasília quando há mudanças.
 
 ## Personalizar
 
