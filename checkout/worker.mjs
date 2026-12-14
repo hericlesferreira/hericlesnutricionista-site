@@ -97,12 +97,17 @@ async function asaas(env, context, stage, path, body, validResponse) {
         access_token: env.ASAAS_API_KEY, 'User-Agent': 'HericlesNutriCheckout/1.0' },
       body: body ? JSON.stringify(body) : undefined,
       signal: AbortSignal.timeout(65000),
-      redirect: 'error',
+      redirect: 'manual',
     })
   } catch (error) {
     // Fetch exceptions can contain the full URL, including the customer filter.
     const failure = error.name === 'TimeoutError' ? 'timeout' : 'transport'
     throw providerError(context, stage, stage + '_UNAVAILABLE', null, { failure })
+  }
+  // Never forward the API key or the request body to a redirect target.
+  if (response.status >= 300 && response.status < 400) {
+    await response.body?.cancel()
+    throw providerError(context, stage, stage + '_REDIRECT', response.status)
   }
   const payload = await response.json().catch(() => null)
   if (!response.ok) {
