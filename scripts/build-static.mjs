@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { build, createServer } from 'vite'
@@ -24,6 +24,11 @@ try {
     throw new Error('HTML pré-renderizado incompleto.')
   }
   await writeFile(htmlPath, html.replace(placeholder, `<div id="root">${markup}</div>`), 'utf8')
+  const checkoutDir = new URL('../dist/protocolo-glp1/', import.meta.url)
+  await mkdir(checkoutDir, { recursive: true })
+  for (const file of ['index.html', 'layout.css', 'checkout.js']) {
+    await cp(new URL('../checkout/' + file, import.meta.url), new URL(file, checkoutDir))
+  }
   await generateServicePages()
   await generateMedicationPage()
   await generateAboutPage()

@@ -3,7 +3,7 @@
   const VERSION=1;
 
   function read(){
-    try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}
+    try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}
   }
 
   function save(value){
@@ -15,35 +15,35 @@
 
   function updateConsent(value){
     window.dataLayer=window.dataLayer||[];
-    window.gtag=window.gtag||function(){dataLayer.push(arguments)};
-    gtag('consent','update',{
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+    window.gtag('consent','update',{
       analytics_storage:value.analytics?'granted':'denied',
       ad_storage:value.marketing?'granted':'denied',
       ad_user_data:value.marketing?'granted':'denied',
       ad_personalization:value.marketing?'granted':'denied'
     });
-    dataLayer.push({
+    window.dataLayer.push({
       event:'consent_updated',
       consent_analytics:value.analytics?'granted':'denied',
       consent_marketing:value.marketing?'granted':'denied',
       measurement_mode:value.analytics?'full':'basic'
     });
-    if(value.analytics) dataLayer.push({event:'analytics_consent_granted'});
-    if(value.marketing) dataLayer.push({event:'marketing_consent_granted'});
+    if(value.analytics) window.dataLayer.push({event:'analytics_consent_granted'});
+    if(value.marketing) window.dataLayer.push({event:'marketing_consent_granted'});
   }
 
   function currentConsentSignals(){
     const c=read();
     if(!c) return;
     window.dataLayer=window.dataLayer||[];
-    dataLayer.push({
+    window.dataLayer.push({
       event:'consent_state_restored',
       consent_analytics:c.analytics?'granted':'denied',
       consent_marketing:c.marketing?'granted':'denied',
       measurement_mode:c.analytics?'full':'basic'
     });
-    if(c.analytics===true) dataLayer.push({event:'analytics_consent_granted'});
-    if(c.marketing===true) dataLayer.push({event:'marketing_consent_granted'});
+    if(c.analytics===true) window.dataLayer.push({event:'analytics_consent_granted'});
+    if(c.marketing===true) window.dataLayer.push({event:'marketing_consent_granted'});
   }
 
   function closePanel(){
@@ -71,6 +71,7 @@
   function choose(value){
     const c=save(value);
     updateConsent(c);
+    document.dispatchEvent(new Event('nh-consent-updated'));
     closePanel();
   }
 

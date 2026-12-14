@@ -1,4 +1,13 @@
 (function(){
+  const params = new URLSearchParams(location.search);
+  const attribution = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
+    const value = params.get(key);
+    if (value && /^[a-zA-Z0-9_.+-]{1,100}$/.test(value)) attribution[key] = value;
+  }
+  if (Object.keys(attribution).length) {
+    try { sessionStorage.setItem('nh_attribution', JSON.stringify(attribution)); } catch { /* Storage is optional. */ }
+  }
   let lastMapInteraction = 0;
 
   function pushMapInteraction(iframe) {

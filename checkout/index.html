@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Além da Caneta | Hericles Nutri</title>
+  <meta name="description" content="Protocolo Alimentar GLP-1. Organize sua alimentação com 90 dias de acesso ao Dietitian e suporte para dúvidas sobre o protocolo.">
+  <link rel="canonical" href="https://www.nutrihericles.com.br/protocolo-glp1/">
+  <link rel="stylesheet" href="/protocolo-glp1/layout.css">
+  <link rel="stylesheet" href="/consent-manager.css">
+  <script src="/consent-manager.js" defer></script>
+  <script type="module" src="/protocolo-glp1/checkout.js"></script>
+</head>
+<body>
+<header class="wrap bar"><a href="/" class="brand">Hericles <strong>Nutri</strong></a><a href="#como-funciona">Como funciona</a></header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Protocolo Alimentar GLP-1</p>
+      <h1>Além da Caneta</h1>
+      <p class="lead">Sua fome mudou. E agora, como fica a alimentação?</p>
+      <p>Se você usa GLP-1 e anda comendo no improviso, eu te ajudo a organizar suas refeições com uma orientação que cabe no seu dia.</p>
+      <a class="button" href="#pagamento">Ver opções de pagamento</a>
+    </div>
+    <div class="hero-panel">
+      <p class="eyebrow">O que você recebe</p>
+      <strong>90 dias</strong>
+      <p>Protocolo alimentar no app Dietitian, acesso à comunidade Além da Caneta e suporte por WhatsApp para dúvidas sobre o protocolo.</p>
+    </div>
+  </section>
+  <section id="como-funciona" class="muted">
+    <div class="wrap section">
+      <h2>Da compra ao acesso</h2>
+      <div class="grid">
+        <article><h3>Preencha o questionário</h3><p>O link aparece aqui assim que o pagamento for confirmado. Me conta como você come e como é a sua rotina.</p></article>
+        <article><h3>Receba seu acesso</h3><p>Envio pelo WhatsApp informado na compra. A entrega no Dietitian é em até 48 horas corridas após o envio do questionário completo. Se alguma resposta indicar um sinal de alerta, eu converso com você antes de liberar o protocolo.</p></article>
+        <article><h3>Use por 90 dias</h3><p>A comunidade fica dentro do Dietitian. O suporte por WhatsApp cobre dúvidas sobre o protocolo, com resposta em até 24 horas em dias úteis. A oferta é sem lives e tem suporte com esse escopo.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section payment" id="pagamento">
+    <div>
+      <h2>Protocolo Alimentar GLP-1</h2>
+      <p>Pagamento único. Escolha Pix ou cartão em até 3 parcelas, com juros no parcelamento.</p>
+      <p><strong>Entrega</strong> em até 48 horas corridas após o questionário completo, com conversa prévia quando houver sinal de alerta.</p>
+      <p>Hericles Ferreira, nutricionista<br>CRN-10 12284</p>
+    </div>
+    <div class="card">
+      <p id="environment" class="eyebrow">Ambiente de teste</p>
+      <p id="status" role="status" aria-live="polite">Carregando opções de pagamento…</p>
+      <form id="order" hidden>
+        <div class="fields">
+          <label>Nome completo<input name="name" required autocomplete="name" maxlength="120"></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+          <label>CPF<input name="cpf" inputmode="numeric" required maxlength="14"></label>
+          <label>WhatsApp com DDD<input name="phone" type="tel" required autocomplete="tel-national" maxlength="20"></label>
+        </div>
+        <label>Forma de pagamento<select name="option" required></select></label>
+        <p id="quote"></p>
+        <fieldset id="card-fields" hidden disabled>
+          <legend>Dados do cartão de teste</legend>
+          <div class="fields">
+            <label>Nome no cartão<input name="holderName" required maxlength="100"></label>
+            <label>Número do cartão<input name="number" required inputmode="numeric" maxlength="23"></label>
+            <label>Mês de validade<input name="expiryMonth" required inputmode="numeric" maxlength="2"></label>
+            <label>Ano de validade (4 dígitos)<input name="expiryYear" required inputmode="numeric" maxlength="4"></label>
+            <label>CVV<input name="ccv" type="password" required inputmode="numeric" maxlength="4"></label>
+            <label>CEP do titular<input name="postalCode" required inputmode="numeric" maxlength="9"></label>
+            <label>Número do endereço<input name="addressNumber" required maxlength="15"></label>
+          </div>
+        </fieldset>
+        <label class="agreement"><input name="accept" type="checkbox" required> Li os termos e o aviso de privacidade em rascunho.</label>
+        <button class="button" type="submit">Confirmar pagamento de teste</button>
+      </form>
+      <section id="pix" hidden>
+        <h3>Pague com Pix</h3>
+        <img id="qr" alt="QR Code do Pix" width="220" height="220">
+        <label>Pix copia e cola<textarea id="pix-code" readonly rows="3"></textarea></label>
+        <button id="copy" type="button">Copiar código Pix</button>
+      </section>
+      <section id="thanks" hidden>
+        <h3>Obrigada! Pagamento confirmado.</h3>
+        <p>Agora preencha o questionário. O acesso ao Dietitian chega pelo WhatsApp que você informou na compra. Durante o teste, não envie respostas reais de saúde.</p>
+        <a class="button" href="https://forms.gle/gBD75KADiigBxkEP6" rel="noreferrer">Abrir questionário</a>
+      </section>
+      <button id="reset" type="button" hidden>Iniciar novo teste</button>
+    </div>
+  </section>
+  <section class="wrap section faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>O que eu posso perguntar no WhatsApp?</summary><p>Você pode tirar dúvidas sobre como aplicar o protocolo na sua rotina durante os 90 dias. A resposta chega em até 24 horas em dias úteis.</p></details>
+    <details><summary>Preciso mudar a dose do meu medicamento?</summary><p>Decisões sobre medicamento ficam com o profissional que prescreveu. O protocolo cuida da alimentação e não substitui o atendimento médico.</p></details>
+    <details><summary>E depois dos 90 dias?</summary><p>Se quiser seguir com orientação nutricional, o próximo passo é a <a href="/consultoria-nutricional-online/">consultoria online</a>, contratada à parte.</p></details>
+    <details id="termos"><summary>Termos de contratação · rascunho</summary><p>Serviço nutricional de 90 dias, com protocolo e comunidade no Dietitian e suporte sobre o protocolo em dias úteis pelo WhatsApp. As condições de pagamento são exibidas antes da confirmação. Se o questionário sinalizar necessidade de avaliação individual, Hericles entra em contato antes da liberação. Solicitações de cancelamento ou dúvidas sobre a contratação podem ser feitas pelo WhatsApp do atendimento. Condições de início, cancelamento e identificação completa do fornecedor serão revisadas antes da abertura comercial.</p></details>
+    <details id="privacidade"><summary>Privacidade · rascunho</summary><p>Nome, CPF, e-mail e WhatsApp são encaminhados ao Asaas para cobrança e identificação. Os dados do cartão passam pela conexão segura para processamento e ficam fora do registro local de vendas. O registro contém identificadores de cobrança, status, método, parcelas, valor, data e códigos de campanha. O questionário é uma etapa separada para atendimento nutricional. O acesso é enviado via WhatsApp e o serviço é entregue no Dietitian. Para dúvidas ou solicitações sobre seus dados, entre em contato com Hericles pelo WhatsApp do atendimento.</p></details>
+  </section>
+</main>
+<footer class="wrap bar"><span>Hericles Ferreira · CRN-10 12284</span><a href="https://wa.me/5547988602379" rel="noreferrer">WhatsApp do atendimento</a><a href="#" data-consent-manage>Cookies</a></footer>
+</body>
+</html>
