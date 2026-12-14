@@ -11,7 +11,7 @@ const SAFE_DESCRIPTIONS = new Set([
   'O campo items deve ser informado.',
 ])
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
-const PAYMENT_ID = /^pay_[a-zA-Z0-9]+$/
+const PAYMENT_ID = /^pay_[a-zA-Z0-9_-]{1,96}$/
 const REFUSAL_CARDS = new Set(['5184019740373151', '4916561358240741'])
 const TEST_CARDS = new Set([...REFUSAL_CARDS, '4539656048392220', '5263837253278275', '347175696623141', '6011665074930565'])
 const ATTRIBUTION = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']
@@ -121,7 +121,9 @@ async function asaas(env, context, stage, path, body, validResponse) {
     throw providerError(context, stage, code, response.status, { asaasErrors })
   }
   if (!validResponse(payload)) {
-    throw providerError(context, stage, stage + '_RESPONSE', response.status)
+    const responseShape = payload === null ? 'missing_json' :
+      Array.isArray(payload) ? 'array' : typeof payload
+    throw providerError(context, stage, stage + '_RESPONSE', response.status, { responseShape })
   }
   checkoutLog(context, stage, 'ok', { asaasHttpStatus: response.status })
   return payload
@@ -182,6 +184,36 @@ async function orderResponse(env, order) {
   return json(result)
 }
 
+async function reconcilePix(env, order, secret) {
+  if (order.status !== 'creating' || order.method !== 'PIX' || order.payment_id) {
+    return orderResponse(env, order)
+  }
+  const stage = 'ASAAS_PAYMENT_RECONCILE'
+  const query = new URLSearchParams({ externalReference: order.id, billingType: 'PIX', limit: '2' })
+  try {
+    const list = await asaas(env, order, stage, 'payments?' + query, undefined, value => Array.isArray(value?.data))
+    const matches = list.data.filter(payment =>
+      payment?.externalReference === order.id && payment.billingType === 'PIX' &&
+      PAYMENT_ID.test(payment.id || '') && Math.round(Number(payment.value) * 100) === order.amount_cents)
+    if (matches.length !== 1 || list.hasMore || list.data.length !== 1) {
+      const code = list.data.length ? stage + '_MISMATCH' : stage + '_NOT_FOUND'
+      checkoutLog(order, stage, 'error', { code })
+      return json({ status: 'creating', diagnostic: diagnostic(order, code) })
+    }
+    const [payment] = matches
+    if (payment.status !== 'PENDING') {
+      const code = stage + '_STATE'
+      checkoutLog(order, stage, 'error', { code })
+      return json({ status: 'creating', diagnostic: diagnostic(order, code) })
+    }
+    await env.ORDERS.prepare(`UPDATE orders SET payment_id = ?, status = 'pending'
+      WHERE id = ? AND status = 'creating' AND payment_id IS NULL`).bind(payment.id, order.id).run()
+    return orderResponse(env, await orderStatus(env, order.id, secret))
+  } catch (error) {
+    return json({ status: 'creating', diagnostic: diagnostic(order, error.code || stage) })
+  }
+}
+
 async function createOrder(request, env) {
   const data = await request.json().catch(() => null)
   const { id, secret, method, installments } = data || {}
@@ -240,7 +272,7 @@ async function createOrder(request, env) {
 
   let payment
   try {
-    payment = await asaas(env, context, 'ASAAS_PAYMENT_CREATE', 'payments', {
+    payment = await asaas(env, context, 'ASAAS_PAYMENT_CREATE', method === 'PIX' ? 'lean/payments' : 'payments', {
       customer: customer.id,
       billingType: method,
       externalReference: id,
@@ -259,8 +291,12 @@ async function createOrder(request, env) {
       await env.ORDERS.prepare("UPDATE orders SET status = ? WHERE id = ? AND status = 'creating'").bind(status, id).run()
       return json({ status, diagnostic: issue })
     }
-    // A timeout or malformed success can mean the charge was accepted. Let the
-    // webhook reconcile it without resubmitting a payment.
+    // An uncertain response may hide a created charge. For Pix, try one
+    // read-only lookup before giving control back to the existing order.
+    if (method === 'PIX') {
+      const existing = await orderStatus(env, id, secret)
+      if (existing) return reconcilePix(env, existing, secret)
+    }
     return json({ status: 'creating', diagnostic: issue }, 202)
   }
   await env.ORDERS.prepare(`UPDATE orders SET payment_id = COALESCE(payment_id, ?),
@@ -325,7 +361,7 @@ export default {
         const { id, secret, includePix } = await request.json()
         const order = await orderStatus(env, id, secret)
         if (!order) return json({ message: 'Pedido não encontrado.' }, 404)
-        return includePix ? await orderResponse(env, order) : json({ status: order.status, transactionId: order.status === 'paid' ? order.payment_id : undefined, cents: order.status === 'paid' ? order.amount_cents : undefined })
+        return includePix === true ? await reconcilePix(env, order, secret) : json({ status: order.status, transactionId: order.status === 'paid' ? order.payment_id : undefined, cents: order.status === 'paid' ? order.amount_cents : undefined })
       }
       return json({ message: 'Rota indisponível.' }, 404)
     } catch (error) {
