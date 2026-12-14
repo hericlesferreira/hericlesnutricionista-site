@@ -22,7 +22,7 @@ O GTM do site já contém a tag da propriedade GA4 existente. O checkout fica fo
 ## Webhook Asaas
 
 - Nome **Protocolo GLP1 - Sandbox**
-- URL `https://hericlesnutricionista-site-sandbox.hericles.workers.dev/api/protocolo-glp1/webhook`
+- URL `https://hericlesnutricionista-site-sandbox.nutri-hericles.workers.dev/api/protocolo-glp1/webhook`
 - API v3, envio Sequencial, token igual a `ASAAS_WEBHOOK_TOKEN`.
 - Confirmação e recebimento — `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED`.
 - Vencimento — `PAYMENT_OVERDUE`.
