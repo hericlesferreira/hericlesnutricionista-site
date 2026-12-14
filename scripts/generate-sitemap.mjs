@@ -9,6 +9,7 @@ const staticPaths = [
   '/nutricionista-esportivo-joinville/',
   '/consultoria-nutricional-online/',
   '/acompanhamento-nutricional/',
+  '/protocolo-glp1/',
   '/sobre-hericles-ferreira/',
   '/artigos/',
   '/artigos/como-emagrecer-sem-passar-fome/',

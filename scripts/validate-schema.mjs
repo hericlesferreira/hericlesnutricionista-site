@@ -10,6 +10,7 @@ const pages = [
   'nutricionista-esportivo-joinville',
   'consultoria-nutricional-online',
   'acompanhamento-nutricional',
+  'protocolo-glp1',
   'artigos/alimentacao-mounjaro-ozempic-tirzepatida',
   'sobre-hericles-ferreira',
   'artigos',
