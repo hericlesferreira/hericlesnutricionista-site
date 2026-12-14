@@ -6,7 +6,16 @@ a { color: var(--blue); }
 .wrap { width: min(100% - 2.25rem, 68rem); margin-inline: auto; }
 .narrow { max-width: 48rem; }
 .hero { background: #242424; color: #fff; }
-.hero-grid { display: grid; gap: 1.8rem; align-items: center; padding-block: clamp(2rem, 6vw, 5.5rem); }
+.sales-hero {
+  background-color: #fbf0fa;
+  background-image: linear-gradient(#fbf0fa, transparent 36%), url("./hero.webp");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: auto 15rem;
+}
+.sales-hero__content { padding-block: 2rem 14rem; }
+.sales-hero .brand strong { color: #496000; }
+.sales-hero .lead { color: #39333b; }
 .brand { margin: 0 0 1.7rem; }
 .brand strong, .hero .eyebrow { color: var(--lime); }
 .eyebrow { margin: 0 0 .7rem; font-size: .88rem; font-weight: 700; color: var(--blue); }
@@ -16,8 +25,6 @@ h2 { font-size: clamp(1.95rem, 4vw, 3.15rem); }
 h3 { font-size: 1.32rem; }
 p { margin: 0 0 1rem; }
 .lead { max-width: 38rem; margin-block: 1.1rem 1.35rem; font-size: clamp(1.03rem, 2vw, 1.24rem); color: #eee; }
-.portrait { margin: 0; overflow: hidden; border-radius: 1.25rem; background: #191816; }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover; object-position: 75% 42%; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .75rem 1.2rem; border-radius: .65rem; background: var(--lime); color: #242424; font-weight: 750; text-align: center; text-decoration: none; }
 .button:hover { background: #c9f52a; }
 .micro { margin: .45rem 0 0; font-size: .86rem; opacity: .9; }
@@ -39,8 +46,19 @@ details p { margin: .6rem 0 0; }
 .footer h2 { font-size: 1.05rem; letter-spacing: 0; }
 .footer section { margin-top: 1.25rem; }
 @media (min-width: 49rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-  .portrait img { aspect-ratio: .9; object-position: 80% center; }
+  .sales-hero {
+    background-image: linear-gradient(90deg, #fbf0fa 0%, #fbf0faee 35%, transparent 70%), url("./hero.webp");
+    background-position: right center;
+    background-size: cover;
+  }
+  .sales-hero__content {
+    display: grid;
+    align-items: center;
+    min-height: clamp(33rem, 53vw, 45rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .sales-hero__content > div { width: 57%; }
+  .sales-hero h1 { font-size: clamp(2.6rem, 5.1vw, 5.2rem); }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .offer { grid-template-columns: 1fr auto; }
 }
