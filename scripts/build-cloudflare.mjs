@@ -9,6 +9,7 @@ const { entrypoint, ...worker } = config.worker
 const sandboxDatabase = process.env.NH_SANDBOX_D1
 if (sandboxDatabase) {
   worker.name = 'hericlesnutricionista-site-sandbox'
+  worker.observability = { enabled: true, headSamplingRate: 1 }
   worker.env = {
     ...worker.env,
     ORDERS: { type: 'd1', id: sandboxDatabase },

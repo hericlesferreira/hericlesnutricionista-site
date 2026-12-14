@@ -64,6 +64,7 @@ async function request(path, body) {
   if (!response.ok) {
     const error = new Error(result.message || 'Serviço indisponível.')
     error.status = response.status
+    error.diagnostic = result.diagnostic
     throw error
   }
   return result
@@ -134,6 +135,12 @@ function startAnalytics() {
   if (lastPaid) markPurchase(lastPaid)
 }
 
+function diagnosticText(value) {
+  if (!/^[A-Z_]{1,48}$/.test(value?.code || '')) return ''
+  const id = /^[a-f0-9-]{36}$/i.test(value.orderId || '') ? ' · Pedido ' + value.orderId : ''
+  return ' Diagnóstico: ' + value.code + id + '.'
+}
+
 function render(result) {
   if (result.status === 'paid') {
     lastPaid = result
@@ -157,7 +164,14 @@ function render(result) {
     partially_refunded: 'A cobrança foi estornada parcialmente.',
     chargeback: 'A cobrança está em contestação.',
   }
-  statusLine.textContent = messages[result.status] || 'Consultando o pagamento.'
+  const stillRelevant = ['creating', 'failed', 'refused'].includes(result.status) ||
+    (result.status === 'pending' && !result.pix)
+  const issue = result.diagnostic || (stillRelevant ? order?.diagnostic : undefined)
+  if (order && order.diagnostic !== issue) remember({ ...order, diagnostic: issue })
+  const message = result.status === 'pending' && issue
+    ? 'A cobrança Pix foi criada. Estamos tentando recuperar o QR Code do mesmo pedido.'
+    : messages[result.status] || 'Consultando o pagamento.'
+  statusLine.textContent = message + diagnosticText(issue)
   if (result.pix && /^[a-zA-Z0-9+/=]+$/.test(result.pix.encodedImage || '')) {
     document.querySelector('#qr').src = 'data:image/png;base64,' + result.pix.encodedImage
     document.querySelector('#pix-code').value = result.pix.payload
@@ -166,13 +180,15 @@ function render(result) {
     pix.hidden = false
   }
   if (['failed', 'refused', 'expired', 'refunded', 'paid'].includes(result.status)) reset.hidden = false
-  if (['pending', 'creating', 'review'].includes(result.status)) timeout = setTimeout(() => check(result.status === 'pending' && pix.hidden), 5000)
+  if (['pending', 'creating', 'review'].includes(result.status)) {
+    timeout = setTimeout(() => check(result.status === 'pending' && pix.hidden), result.diagnostic ? 30000 : 5000)
+  }
 }
 
 async function check(includePix = false) {
   if (!order) return
   try {
-    const result = await request('/status', { ...order, includePix })
+    const result = await request('/status', { id: order.id, secret: order.secret, includePix })
     failures = 0
     render(result)
   } catch (error) {
@@ -183,7 +199,7 @@ async function check(includePix = false) {
       return
     }
     failures++
-    statusLine.textContent = 'Consultando o status da cobrança. Aguarde antes de tentar outro pagamento.'
+    statusLine.textContent = 'Consultando o status da cobrança. Aguarde antes de tentar outro pagamento.' + diagnosticText(error.diagnostic || order?.diagnostic)
     timeout = setTimeout(() => check(true), Math.min(30000, failures * 5000))
   }
 }
@@ -208,7 +224,7 @@ form.addEventListener('submit', async event => {
   } catch (error) {
     if (error.status === 400) {
       remember(null)
-      statusLine.textContent = error.message
+      statusLine.textContent = error.message + diagnosticText(error.diagnostic)
     } else {
       form.hidden = true
       await check(true)

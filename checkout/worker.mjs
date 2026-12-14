@@ -1,5 +1,15 @@
 const PRICE = 4700
 const BASE = '/api/protocolo-glp1'
+const ASAAS_BASE = 'https://api-sandbox.asaas.com/v3/'
+const AUTH_CODES = new Set(['invalid_environment', 'access_token_not_found', 'invalid_access_token_format', 'invalid_access_token'])
+const SAFE_DESCRIPTIONS = new Set([
+  'A chave de API informada não pertence a este ambiente',
+  "O cabeçalho de autenticação 'access_token' é obrigatório e não foi encontrado na requisição",
+  'O valor fornecido não parece ser uma chave de API válida do Asaas. Verifique o formato da sua chave',
+  'A chave de API fornecida é inválida',
+  'O CPF ou CNPJ informado é inválido.',
+  'O campo items deve ser informado.',
+])
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
 const PAYMENT_ID = /^pay_[a-zA-Z0-9]+$/
 const REFUSAL_CARDS = new Set(['5184019740373151', '4916561358240741'])
@@ -21,7 +31,6 @@ const STATES = {
   PAYMENT_REPROVED_BY_RISK_ANALYSIS: 'refused',
 }
 const FINAL = new Set(['paid', 'refunded', 'partially_refunded', 'refund_pending', 'chargeback'])
-const ALERT = new Set(['paid', 'refunded', 'partially_refunded', 'chargeback', 'refused'])
 
 function json(body, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -55,22 +64,62 @@ async function validWebhook(request, env) {
   return difference === 0
 }
 
-async function asaas(env, path, body) {
-  const response = await fetch(new URL(path, 'https://api-sandbox.asaas.com/v3/'), {
-    method: body ? 'POST' : 'GET',
-    headers: { 'Content-Type': 'application/json', access_token: env.ASAAS_API_KEY, 'User-Agent': 'HericlesNutriCheckout/1.0' },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(65000),
-    redirect: 'error',
-  })
-  if (!response.ok) {
-    const payload = response.status === 400 ? await response.json().catch(() => ({})) : {}
-    const error = new Error('Erro do processador')
-    error.codes = payload.errors?.map(item => item.code) || []
-    error.status = response.status
-    throw error
+function checkoutLog(order, stage, outcome, details = {}) {
+  const entry = { event: 'checkout_pix_sandbox', orderId: order.id, method: order.method, stage, outcome, ...details }
+  if (outcome === 'error') console.warn(entry)
+  else console.info(entry)
+}
+
+function diagnostic(order, code) {
+  return { code, orderId: order.id }
+}
+
+function providerError(context, stage, code, httpStatus, details = {}) {
+  checkoutLog(context, stage, 'error', { asaasHttpStatus: httpStatus, code, ...details })
+  return Object.assign(new Error(code), { code, httpStatus, ...details })
+}
+
+function safeAsaasCode(code) {
+  if (typeof code !== 'string') return null
+  if (AUTH_CODES.has(code)) return code
+  // Treat even the provider's code as untrusted. Exclude tokens, IDs and values.
+  return /^(?:invalid|access_token|required|missing|not_found|forbidden|unauthorized|customer|payment|pix|credit_?card|capture|permission|rate_limit)(?:_[a-zA-Z]+){0,7}$/.test(code) &&
+    code.length <= 64 ? code : null
+}
+
+async function asaas(env, context, stage, path, body, validResponse) {
+  checkoutLog(context, stage, 'started')
+  let response
+  try {
+    response = await fetch(new URL(path, ASAAS_BASE), {
+      method: body ? 'POST' : 'GET',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json',
+        access_token: env.ASAAS_API_KEY, 'User-Agent': 'HericlesNutriCheckout/1.0' },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(65000),
+      redirect: 'error',
+    })
+  } catch (error) {
+    // Fetch exceptions can contain the full URL, including the customer filter.
+    const failure = error.name === 'TimeoutError' ? 'timeout' : 'transport'
+    throw providerError(context, stage, stage + '_UNAVAILABLE', null, { failure })
   }
-  return response.json()
+  const payload = await response.json().catch(() => null)
+  if (!response.ok) {
+    const asaasErrors = (Array.isArray(payload?.errors) ? payload.errors : []).slice(0, 5).map(item => ({
+      code: safeAsaasCode(item?.code),
+      description: SAFE_DESCRIPTIONS.has(item?.description) ? item.description :
+        item?.description ? '[descrição omitida por privacidade]' : null,
+    }))
+    const auth = [401, 403].includes(response.status) || asaasErrors.some(item => AUTH_CODES.has(item.code))
+    const code = auth ? 'ASAAS_AUTH_REJECTED' : stage
+    throw providerError(context, stage, code, response.status, { asaasErrors })
+  }
+  if (!validResponse(payload)) {
+    throw providerError(context, stage, stage + '_RESPONSE', response.status)
+  }
+  checkoutLog(context, stage, 'ok', { asaasHttpStatus: response.status })
+  return payload
 }
 
 const digits = value => String(value || '').replace(/\D/g, '')
@@ -83,7 +132,7 @@ function validCpf(cpf) {
 }
 
 function cardPayload(data, buyer, request) {
-  const { card = {} } = data
+  const card = data.card || {}
   const month = digits(card.expiryMonth).padStart(2, '0')
   const year = digits(card.expiryYear)
   const number = digits(card.number)
@@ -115,56 +164,50 @@ async function orderResponse(env, order) {
     result.cents = order.amount_cents
   }
   if (order.status === 'pending' && order.method === 'PIX' && order.payment_id) {
-    const pix = await asaas(env, 'payments/' + order.payment_id + '/pixQrCode')
-    result.pix = { encodedImage: pix.encodedImage, payload: pix.payload, expirationDate: pix.expirationDate }
+    try {
+      const pix = await asaas(env, order, 'ASAAS_PIX_QR', 'payments/' + order.payment_id + '/pixQrCode', undefined,
+        value => typeof value?.payload === 'string' && value.payload.length > 0 &&
+          typeof value.encodedImage === 'string' && /^[a-zA-Z0-9+/=]+$/.test(value.encodedImage))
+      result.pix = { encodedImage: pix.encodedImage, payload: pix.payload, expirationDate: pix.expirationDate }
+    } catch (error) {
+      // The charge already exists. Keep its state and retry only the QR lookup.
+      result.diagnostic = diagnostic(order, error.code || 'ASAAS_PIX_QR')
+    }
   }
   return json(result)
 }
 
-async function alert(env, orderId, paymentId, kind, key = kind) {
-  if (!env.ALERT_API_KEY || !env.ALERT_FROM || !env.ALERT_TO) return
-  const id = orderId + ':' + key
-  const entry = await env.ORDERS.prepare(`UPDATE alerts SET lease_until = datetime('now', '+2 minutes')
-    WHERE id = ? AND sent_at IS NULL AND (lease_until IS NULL OR lease_until <= datetime('now')) RETURNING id`).bind(id).first()
-  if (!entry) {
-    const known = await env.ORDERS.prepare('SELECT sent_at FROM alerts WHERE id = ?').bind(id).first()
-    if (known && !known.sent_at) throw new Error('Notificação em processamento')
-    return
-  }
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + env.ALERT_API_KEY, 'Idempotency-Key': id, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.ALERT_FROM, to: [env.ALERT_TO], subject: 'Checkout · ' + kind,
-        text: 'Ambiente sandbox. Pedido: ' + orderId + '. Cobrança: ' + (paymentId || 'sem ID Asaas') + '. Status: ' + kind }),
-      signal: AbortSignal.timeout(10000),
-    })
-    if (!response.ok) throw new Error('Notificação pendente')
-    await env.ORDERS.prepare('UPDATE alerts SET sent_at = CURRENT_TIMESTAMP WHERE id = ?').bind(id).run()
-  } catch (error) {
-    await env.ORDERS.prepare('UPDATE alerts SET lease_until = NULL WHERE id = ?').bind(id).run()
-    throw error
-  }
-}
-
 async function createOrder(request, env) {
-  const data = await request.json()
-  const { id, secret, method, installments } = data
+  const data = await request.json().catch(() => null)
+  const { id, secret, method, installments } = data || {}
+  const context = { id: typeof id === 'string' && UUID.test(id) ? id : null,
+    method: ['PIX', 'CREDIT_CARD'].includes(method) ? method : null }
+  const validationFailure = message => {
+    checkoutLog(context, 'CHECKOUT_VALIDATION', 'error')
+    return json({ message, diagnostic: diagnostic(context, 'CHECKOUT_VALIDATION') }, 400)
+  }
   const selected = options(env).find(item => item.method === method && item.installments === installments)
-  if (!UUID.test(id || '') || !UUID.test(secret || '') || data.accept !== true || !selected || selected.cents !== data.cents) {
-    return json({ message: 'Confira as condições do pagamento e tente novamente.' }, 400)
+  if (!context.id || typeof secret !== 'string' || !UUID.test(secret) || data.accept !== true || !selected || selected.cents !== data.cents) {
+    return validationFailure('Confira as condições do pagamento e tente novamente.')
   }
   const current = await orderStatus(env, id, secret)
   if (current) return orderResponse(env, current)
   const buyer = { name: String(data.name || '').trim(), email: String(data.email || '').trim(),
-    cpfCnpj: digits(data.cpf), mobilePhone: digits(data.phone).replace(/^55(?=\d{11}$)/, '') }
+    cpfCnpj: digits(data.cpf), mobilePhone: digits(data.phone).replace(/^55(?=\d{10,11}$)/, '') }
   if (buyer.name.length < 3 || buyer.name.length > 120 || buyer.email.length > 160 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email) ||
       !validCpf(buyer.cpfCnpj) || !/^\d{10,11}$/.test(buyer.mobilePhone)) {
-    return json({ message: 'Confira nome, e-mail, CPF e WhatsApp com DDD.' }, 400)
+    return validationFailure('Confira nome, e-mail, CPF e WhatsApp com DDD.')
   }
   const card = method === 'CREDIT_CARD' ? cardPayload(data, buyer, request) : {}
-  if (!card) return json({ message: 'Confira os dados do cartão de teste.' }, 400)
+  if (!card) return validationFailure('Confira os dados do cartão de teste.')
+  checkoutLog(context, 'CHECKOUT_VALIDATION', 'ok')
+
+  if (!/^\$aact_hmlg_[!-~]+$/.test(env.ASAAS_API_KEY)) {
+    const code = 'ASAAS_AUTH_ENV'
+    checkoutLog(context, 'ASAAS_AUTH', 'error', { asaasHttpStatus: null, code })
+    return json({ status: 'failed', diagnostic: diagnostic(context, code) })
+  }
   const attribution = Object.fromEntries(ATTRIBUTION.map(key => [key, data.attribution?.[key]])
     .filter(([, value]) => typeof value === 'string' && /^[a-zA-Z0-9_.+-]{1,100}$/.test(value)))
   const inserted = await env.ORDERS.prepare(`INSERT OR IGNORE INTO orders
@@ -178,18 +221,21 @@ async function createOrder(request, env) {
 
   let customer
   try {
-    const list = await asaas(env, 'customers?cpfCnpj=' + buyer.cpfCnpj)
-    customer = list.data?.find(item => item.email?.toLowerCase() === buyer.email.toLowerCase() &&
-      digits(item.mobilePhone) === buyer.mobilePhone)
-    if (!customer) customer = await asaas(env, 'customers', { ...buyer, notificationDisabled: true })
-  } catch {
+    const list = await asaas(env, context, 'ASAAS_CUSTOMER_LOOKUP',
+      'customers?' + new URLSearchParams({ cpfCnpj: buyer.cpfCnpj }), undefined, value => Array.isArray(value?.data))
+    customer = list.data.find(item => typeof item?.email === 'string' &&
+      item.email.toLowerCase() === buyer.email.toLowerCase() && digits(item.mobilePhone) === buyer.mobilePhone &&
+      typeof item.id === 'string' && /^cus_[a-zA-Z0-9]+$/.test(item.id))
+    if (!customer) customer = await asaas(env, context, 'ASAAS_CUSTOMER_CREATE', 'customers',
+      { ...buyer, notificationDisabled: true }, value => typeof value?.id === 'string' && /^cus_[a-zA-Z0-9]+$/.test(value.id))
+  } catch (error) {
     await env.ORDERS.prepare("UPDATE orders SET status = 'failed' WHERE id = ? AND status = 'creating'").bind(id).run()
-    return json({ status: 'failed' })
+    return json({ status: 'failed', diagnostic: diagnostic(context, error.code || 'ASAAS_CUSTOMER_CREATE') })
   }
 
   let payment
   try {
-    payment = await asaas(env, 'payments', {
+    payment = await asaas(env, context, 'ASAAS_PAYMENT_CREATE', 'payments', {
       customer: customer.id,
       billingType: method,
       externalReference: id,
@@ -197,26 +243,20 @@ async function createOrder(request, env) {
       dueDate: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
       ...(installments > 1 ? { installmentCount: installments, totalValue: selected.cents / 100 } : { value: selected.cents / 100 }),
       ...card,
-    })
+    }, value => typeof value?.id === 'string' && PAYMENT_ID.test(value.id))
   } catch (error) {
-    if (error.status === 400) {
-      // Only the published refusal fixtures are classified here when the API
-      // rejects the request synchronously without issuing a payment ID.
+    const issue = diagnostic(context, error.code || 'ASAAS_PAYMENT_CREATE')
+    if (error.httpStatus >= 400 && error.httpStatus < 500 && ![408, 409, 425, 429].includes(error.httpStatus)) {
       const refusalFixture = REFUSAL_CARDS.has(card.creditCard?.number)
-      const refused = method === 'CREDIT_CARD' && (refusalFixture ||
-        error.codes.some(code => /(?:credit_?card|capture).*(?:denied|refus|reprov)/i.test(code)))
+      const refused = method === 'CREDIT_CARD' && error.httpStatus === 400 && (refusalFixture ||
+        error.asaasErrors?.some(item => /(?:credit_?card|capture).*(?:denied|refus|reprov)/i.test(item.code || '')))
       const status = refused ? 'refused' : 'failed'
-      await env.ORDERS.batch([
-        env.ORDERS.prepare("UPDATE orders SET status = ? WHERE id = ? AND status = 'creating'").bind(status, id),
-        env.ORDERS.prepare("INSERT OR IGNORE INTO alerts (id, order_id, kind) SELECT ?, ?, 'refused' WHERE ? = 1")
-          .bind(id + ':refused', id, Number(refused)),
-      ])
-      if (refused) await alert(env, id, null, status).catch(() => {})
-      return json({ status })
+      await env.ORDERS.prepare("UPDATE orders SET status = ? WHERE id = ? AND status = 'creating'").bind(status, id).run()
+      return json({ status, diagnostic: issue })
     }
-    // The processor may have accepted the charge before a timeout. Keep this order
-    // locked and allow the webhook to reconcile it instead of sending another charge.
-    return json({ status: 'creating' }, 202)
+    // A timeout or malformed success can mean the charge was accepted. Let the
+    // webhook reconcile it without resubmitting a payment.
+    return json({ status: 'creating', diagnostic: issue }, 202)
   }
   await env.ORDERS.prepare(`UPDATE orders SET payment_id = COALESCE(payment_id, ?),
     installment_id = COALESCE(installment_id, ?), status = CASE WHEN status = 'creating' THEN 'pending' ELSE status END
@@ -240,7 +280,6 @@ async function webhook(request, env) {
     order.installments === 1 || Number(payment.installmentNumber) === 1
   const adverse = ['refunded', 'partially_refunded', 'refund_pending', 'chargeback'].includes(next)
   const eventKey = payment.id + ':' + body.event
-  const alertKey = next === 'paid' || next === 'refused' ? next : payment.id + ':' + next
   const statements = [env.ORDERS.prepare('INSERT OR IGNORE INTO payment_events (id, order_id, payment_id, kind) VALUES (?, ?, ?, ?)')
     .bind(eventKey, order.id, payment.id, body.event)]
   if (primaryPayment || adverse) {
@@ -252,12 +291,7 @@ async function webhook(request, env) {
       AND NOT (status = 'refunded' AND ? IN ('refund_pending', 'partially_refunded'))`)
       .bind(next, primaryPayment ? payment.id : null, payment.installment || null, next, order.id, Number(adverse), next, next))
   }
-  if (ALERT.has(next) && (primaryPayment || adverse) && (next !== 'paid' || !FINAL.has(order.status) || order.status === 'paid')) {
-    statements.push(env.ORDERS.prepare(`INSERT OR IGNORE INTO alerts (id, order_id, kind)
-      SELECT ?, id, ? FROM orders WHERE id = ? AND status = ?`).bind(order.id + ':' + alertKey, next, order.id, next))
-  }
   await env.ORDERS.batch(statements)
-  if (ALERT.has(next)) await alert(env, order.id, payment.id, next, alertKey)
   return json({ ok: true })
 }
 
