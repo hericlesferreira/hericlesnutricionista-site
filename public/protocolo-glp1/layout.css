@@ -62,3 +62,26 @@ details p { margin: .6rem 0 0; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .offer { grid-template-columns: 1fr auto; }
 }
+
+.mobile-purchase { display: none; }
+@media (max-width: 48.99rem) {
+  .mobile-purchase {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    padding-block: max(.55rem, env(safe-area-inset-top)) .55rem;
+    background: #fff;
+    border-bottom: 1px solid #0002;
+  }
+  .mobile-purchase__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem .75rem;
+    font-size: .88rem;
+  }
+  .mobile-purchase .button { min-height: 2.5rem; padding: .45rem .8rem; }
+  main :focus-visible { scroll-margin-top: 5rem; }
+}
