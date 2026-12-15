@@ -28,7 +28,8 @@ const schema = {
       identifier: 'CRN-10 12284', url: origin + '/sobre-hericles-ferreira/', sameAs: ['https://www.instagram.com/nutrihericles/'] },
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: origin + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Alimentação e medicamentos para emagrecimento', item: url }
+      { '@type': 'ListItem', position: 2, name: 'Artigos', item: origin + '/artigos/' },
+      { '@type': 'ListItem', position: 3, name: 'Alimentação e medicamentos para emagrecimento', item: url }
     ]}
   ]
 }
@@ -55,7 +56,7 @@ ${sharedHeader(whatsapp)}
 <main>
 <article>
 <section class="svc-hero"><div class="svc-wrap svc-narrow">
-<nav class="svc-breadcrumb" aria-label="Caminho de navegação"><a href="/">Início</a> / Artigo sobre alimentação e medicamentos</nav>
+<nav class="svc-breadcrumb" aria-label="Caminho de navegação"><a href="/">Início</a> / <a href="/artigos/">Artigos</a> / Alimentação e medicamentos para emagrecimento</nav>
 <p class="svc-eyebrow">Nutrição e tratamento medicamentoso para emagrecimento</p>
 <h1>O que comer durante o uso de Mounjaro, Ozempic e tirzepatida?</h1>
 <p class="svc-lead">A medicação pode ajudar a controlar o apetite, mas a alimentação continua importante para sua saúde, energia, composição corporal e manutenção dos resultados.</p>
