@@ -165,7 +165,7 @@ ${renderAboutArticles()}
           <a href="tel:+5547988602379">(47) 98860-2379</a>
         </div>
         <div class="localizacao__actions">
-          <a class="svc-outline track-maps" href="https://www.google.com/maps/place/H%C3%A9ricles+Nutricionista/data=!4m2!3m1!1s0x94deafbbe73adda7:0x71e29af857709780" target="_blank" rel="noopener noreferrer">Ver rotas no Google Maps</a>
+          <a class="svc-outline track-maps" href="https://www.google.com/maps/place/H%C3%A9ricles+Nutricionista/@-26.2633256,-48.8067462,17z/data=!3m1!4b1!4m6!3m5!1s0x94deafbbe73adda7:0x71e29af857709780!8m2!3d-26.2633256!4d-48.8041713!16s%2Fg%2F11w4gbh6mg" target="_blank" rel="noopener noreferrer">Ver rotas no Google Maps</a>
           <a class="svc-button track-agendar" href="${wa}">Agendar consulta</a>
         </div>
       </div>
