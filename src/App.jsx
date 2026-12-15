@@ -3,7 +3,7 @@ import bloggerPosts from '../data/blogger-posts.json'
 import './App.css'
 import './refresh.css'
 
-const MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=Rua+Areia+Branca%2C+1035%2C+Jardim+Iririu%2C+Joinville%2C+SC'
+const MAPS_LINK = 'https://www.google.com/maps/place/H%C3%A9ricles+Nutricionista/@-26.2633256,-48.8067462,17z/data=!3m1!4b1!4m6!3m5!1s0x94deafbbe73adda7:0x71e29af857709780!8m2!3d-26.2633256!4d-48.8041713!16s%2Fg%2F11w4gbh6mg'
 const ADDRESS = 'Rua Areia Branca, 1035, Jardim Iririú, Joinville/SC, CEP 89224-090'
 
 const WA_LINK = "https://api.whatsapp.com/send?phone=5547988602379&text=Ol%C3%A1%2C%20H%C3%A9ricles!%20Estava%20no%20seu%20site%20e%20quero%20um%20acompanhamento%20nutricional%20para%20emagrecer%20e%20ganhar%20massa%20magra."
