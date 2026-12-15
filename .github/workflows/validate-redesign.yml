@@ -15,5 +15,18 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Testar correções compatíveis de segurança
+        if: github.head_ref == 'security/remove-unused-next'
+        run: npm audit fix --package-lock-only --ignore-scripts
+        continue-on-error: true
+      - name: Registrar lockfile corrigido para revisão
+        if: github.head_ref == 'security/remove-unused-next'
+        run: git diff -- package-lock.json package.json
       - run: npm ci
+      - name: Auditoria de dependências (relatório completo)
+        run: npm audit --json
+        continue-on-error: true
+      - name: Auditoria de dependências de produção
+        run: npm audit --omit=dev --json
+        continue-on-error: true
       - run: npm run build
