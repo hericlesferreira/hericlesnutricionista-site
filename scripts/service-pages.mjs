@@ -193,7 +193,7 @@ function renderStyledFaq(items, contactUrl) {
 }
 
 function renderHomeLocation(contactUrl) {
-  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)
+  const mapsUrl = 'https://www.google.com/maps/place/H%C3%A9ricles+Nutricionista/data=!4m2!3m1!1s0x94deafbbe73adda7:0x71e29af857709780'
   return '<section class="emag-location" id="localizacao" aria-labelledby="emag-location-title"><div class="svc-wrap">'+
     '<div class="emag-location__header"><p class="svc-kicker">Atendimento presencial em Joinville</p><h2 id="emag-location-title">Onde fica o consultório?</h2><p>Meu consultório fica em Joinville/SC, com atendimento presencial em um espaço preparado para avaliação, acompanhamento e definição da sua estratégia nutricional.</p></div>'+
     '<div class="emag-location__grid">'+
