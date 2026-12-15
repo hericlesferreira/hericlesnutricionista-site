@@ -15,6 +15,8 @@ const sanitizeBloggerHtml = (html = '') => String(html)
   .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
   .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
   .replace(/javascript:/gi, '')
+  // O título da página já é o H1; títulos importados são subordinados.
+  .replace(/<(\/?)(h1)\b/gi, '<$1h2')
   .replace(/<(?:p|div|h[1-6]|span)[^>]*>\s*(?:<[^>]+>)*\s*ARTIGO\s+E\s+ORIENTA(?:Ç|C)(?:ÕES|OES)\s+PR(?:Á|A)TICAS\s*(?:<\/[^>]+>)*\s*<\/(?:p|div|h[1-6]|span)>/gi, '')
   .replace(/<a[^>]*>\s*(?:<[^>]+>)*\s*QUERO\s+ACOMPANHAMENTO\s+NUTRICIONAL\s*(?:<\/[^>]+>)*\s*<\/a>/gi, '')
 export const articles = [
