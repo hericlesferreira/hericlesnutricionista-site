@@ -234,6 +234,31 @@ function render(article) {
     renderArticleCta()+
     '</article></main>'+sharedFooter())
 }
+// Complementos editoriais do site, sem alterar o conteúdo importado do Blogger.
+function renderBloggerRelated(post) {
+  const medication = /mounjaro|ozempic|tirzepatida|glp.?1/i.test(post.title + ' ' + post.slug)
+  const sports = /hipertrofia|massa muscular|esportiv|muscula[cç][aã]o/i.test(post.title)
+  const links = medication ? [
+    ['/artigos/alimentacao-mounjaro-ozempic-tirzepatida/', 'Alimentação durante o uso de Mounjaro, Ozempic e tirzepatida'],
+    ['/artigos/como-perder-gordura-sem-perder-massa-muscular/', 'Como perder gordura sem perder massa muscular?'],
+    ['/nutricionista-emagrecimento-joinville/', 'Acompanhamento nutricional para emagrecimento em Joinville']
+  ] : sports ? [
+    ['/artigos/como-perder-gordura-sem-perder-massa-muscular/', 'Como perder gordura sem perder massa muscular?'],
+    ['/nutricionista-esportivo-joinville/', 'Nutrição esportiva e composição corporal em Joinville'],
+    ['/consultoria-nutricional-online/', 'Consultoria nutricional online']
+  ] : [
+    ['/artigos/como-emagrecer-sem-passar-fome/', 'Como emagrecer sem passar fome?'],
+    ['/artigos/porque-parei-de-emagrecer-mesmo-fazendo-dieta/', 'Por que parei de emagrecer mesmo fazendo dieta?'],
+    ['/nutricionista-emagrecimento-joinville/', 'Acompanhamento nutricional para emagrecimento em Joinville']
+  ]
+  if (post.slug === 'qual-diferenca-entre-nutrologo-e') {
+    links[2] = ['/acompanhamento-nutricional/', 'Como funciona o acompanhamento nutricional']
+  }
+  return '<section class="svc-section"><div class="svc-wrap svc-narrow"><h2>Continue sua leitura</h2><ul class="svc-article">'+
+    links.filter(([href]) => href !== '/artigos/' + post.slug + '/').map(([href,label]) => '<li><a class="svc-more-link" href="'+esc(href)+'">'+esc(label)+'</a></li>').join('')+
+    '</ul></div></section>'
+}
+
 function renderBlogger(post) {
   const path = '/artigos/' + post.slug + '/'
   const url = base + path
@@ -271,6 +296,7 @@ function renderBlogger(post) {
     '<div class="svc-author-mini"><img src="/img/hericles-ferreira-retrato-perfil.webp" alt="Retrato profissional de Hericles Ferreira" width="82" height="82" decoding="async">'+
     '<p><strong><a href="/sobre-hericles-ferreira/">Hericles Ferreira</a></strong><br>Nutricionista, CRN-10 12284 · Pós-graduado em Metabolismo e Emagrecimento'+(published?'<br><small>Publicado em '+published+'</small>':'')+'</p></div></div></section>'+
     '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article blogger-article">'+sanitizeBloggerHtml(post.contentHtml)+'</div></div></section>'+
+    renderBloggerRelated(post)+
     renderArticleAuthor()+
     renderArticleCta()+
     '</article></main>'+sharedFooter())
