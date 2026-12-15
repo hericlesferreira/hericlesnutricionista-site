@@ -16,4 +16,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Auditoria de dependências (relatório completo)
+        run: npm audit --json
+        continue-on-error: true
+      - name: Auditoria de dependências de produção
+        run: npm audit --omit=dev --json
+        continue-on-error: true
       - run: npm run build
