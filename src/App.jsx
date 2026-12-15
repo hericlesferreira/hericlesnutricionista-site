@@ -277,6 +277,24 @@ function NavBar({ menuOpen, setMenuOpen }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [visibleArticleCount, setVisibleArticleCount] = useState(6)
+  const [heroWord, setHeroWord] = useState(0)
+  const heroWords = ['alimentação', 'dieta', 'acompanhamento', 'planejamento']
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let timer
+    const syncMotion = () => {
+      window.clearInterval(timer)
+      if (motion.matches) setHeroWord(0)
+      else timer = window.setInterval(() => setHeroWord(word => (word + 1) % 4), 2250)
+    }
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+    return () => {
+      window.clearInterval(timer)
+      motion.removeEventListener('change', syncMotion)
+    }
+  }, [])
 
   useEffect(() => {
     const cards = [...document.querySelectorAll('.article-card--reveal')]
@@ -338,15 +356,8 @@ export default function App() {
           <div className="hero__text">
             <p className="hero__eyebrow">Nutricionista em Joinville · CRN-10 12284 · Online e presencial</p>
             <h1 className="hero__title">
-              <span className="sr-only">alimentação</span>
-              <span className="hero__rotator" aria-hidden="true">
-                <span className="hero__rotator-track">
-                  <span>alimentação</span>
-                  <span>dieta</span>
-                  <span>acompanhamento</span>
-                  <span>planejamento</span>
-                  <span>alimentação</span>
-                </span>
+              <span className="hero__rotator">
+                <span key={heroWord} className="hero__rotator-word">{heroWords[heroWord]}</span>
               </span>
               <span className="hero__title-line">que cabe</span>
               <span className="hero__title-line">na sua vida</span>
