@@ -18,8 +18,16 @@ const staticPaths = [
   '/artigos/alimentacao-mounjaro-ozempic-tirzepatida/'
 ]
 
+// Datas editoriais confirmadas pelo conteúdo e pelo JSON-LD dos artigos nativos.
+const verifiedLastmod = {
+  '/artigos/como-emagrecer-sem-passar-fome/': '2026-11-23',
+  '/artigos/como-perder-gordura-sem-perder-massa-muscular/': '2026-11-23',
+  '/artigos/porque-parei-de-emagrecer-mesmo-fazendo-dieta/': '2026-11-23',
+  '/artigos/alimentacao-mounjaro-ozempic-tirzepatida/': '2026-11-23'
+}
+
 const entries = [
-  ...staticPaths.map(path => ({ loc: origin + path })),
+  ...staticPaths.map(path => ({ loc: origin + path, lastmod: verifiedLastmod[path] || null })),
   ...(Array.isArray(bloggerPosts) ? bloggerPosts : []).map(post => ({
     loc: origin + '/artigos/' + post.slug + '/',
     lastmod: post.updated || post.published || null
