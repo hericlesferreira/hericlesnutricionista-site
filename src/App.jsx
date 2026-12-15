@@ -61,6 +61,11 @@ const homeArticles = [
   ...bloggerArticles.filter((post) => !strategicArticles.some((fixed) => fixed.href === post.href)),
 ]
 
+const mobileHomeArticles = [...bloggerArticles]
+  .filter((article) => article.published)
+  .sort((a, b) => new Date(b.published) - new Date(a.published))
+  .slice(0, 2)
+
 const faqs = [
   {
     q: "Como funciona a consulta nutricional presencial?",
@@ -80,6 +85,7 @@ const faqs = [
   },
   {
     q: "É possível ganhar massa muscular e perder gordura?",
+    mobileHidden: true,
     a: "Sim. Tudo depende do histórico e contexto. Mudanças na composição corporal podem acontecer com planejamento alimentar e treinamento adequados. A estratégia precisa ser individualizada."
   },
   {
@@ -88,14 +94,17 @@ const faqs = [
   },
   {
     q: "Quanto tempo demora para receber o planejamento alimentar?",
+    mobileHidden: true,
     a: "Após nossa consulta, o prazo para entrega do planejamento alimentar e orientações nutricionais é de 72h."
   },
   {
     q: "Onde encontro o plano e as orientações?",
+    mobileHidden: true,
     a: "Além de receber todo o planejamento e orientações por WhatsApp, você também recebe acesso ao nosso aplicativo Dietitian, onde acessa o plano alimentar, receitas, prescrições e exames."
   },
   {
     q: "Qual é o endereço do atendimento presencial?",
+    mobileHidden: true,
     a: "Meu consultório fica na Rua Areia Branca, 1035, Jardim Iririú, em Joinville/SC."
   },
 ]
@@ -232,7 +241,7 @@ function FAQ() {
   return (
     <div className="faq-list">
       {faqs.map((item, i) => (
-        <details className="faq-item" key={i}>
+        <details className={`faq-item ${item.mobileHidden ? 'faq-item--mobile-hidden' : ''}`} key={i}>
           <summary className="faq-q">
             <span>{item.q}</span>
             <span className="faq-chevron" aria-hidden="true">⌄</span>
@@ -277,8 +286,17 @@ function NavBar({ menuOpen, setMenuOpen }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [visibleArticleCount, setVisibleArticleCount] = useState(6)
+  const [isMobile, setIsMobile] = useState(false)
   const [heroWord, setHeroWord] = useState(0)
   const heroWords = ['alimentação', 'dieta', 'acompanhamento', 'planejamento']
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 640px)')
+    const syncMobile = () => setIsMobile(media.matches)
+    syncMobile()
+    media.addEventListener('change', syncMobile)
+    return () => media.removeEventListener('change', syncMobile)
+  }, [])
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -337,7 +355,7 @@ export default function App() {
       observer.disconnect()
       window.removeEventListener('hashchange', onHashChange)
     }
-  }, [visibleArticleCount])
+  }, [visibleArticleCount, isMobile])
 
   return (
     <div className="app">
@@ -461,7 +479,7 @@ export default function App() {
           </div>
 
           <div className="articles-home__grid">
-            {homeArticles.slice(0, visibleArticleCount).map((article, index) => (
+            {(isMobile ? (mobileHomeArticles.length === 2 ? mobileHomeArticles : homeArticles.slice(0, 2)) : homeArticles.slice(0, visibleArticleCount)).map((article, index) => (
               <article
                 className="article-card article-card--square article-card--reveal"
                 key={article.href}
@@ -485,7 +503,7 @@ export default function App() {
             ))}
           </div>
 
-          {visibleArticleCount < homeArticles.length && (
+          {!isMobile && visibleArticleCount < homeArticles.length && (
             <div className="articles-home__more">
               <button
                 type="button"
