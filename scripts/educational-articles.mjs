@@ -19,6 +19,38 @@ const sanitizeBloggerHtml = (html = '') => String(html)
   .replace(/<(\/?)(h1)\b/gi, '<$1h2')
   .replace(/<(?:p|div|h[1-6]|span)[^>]*>\s*(?:<[^>]+>)*\s*ARTIGO\s+E\s+ORIENTA(?:Ç|C)(?:ÕES|OES)\s+PR(?:Á|A)TICAS\s*(?:<\/[^>]+>)*\s*<\/(?:p|div|h[1-6]|span)>/gi, '')
   .replace(/<a[^>]*>\s*(?:<[^>]+>)*\s*QUERO\s+ACOMPANHAMENTO\s+NUTRICIONAL\s*(?:<\/[^>]+>)*\s*<\/a>/gi, '')
+const bloggerImageAlts = {
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivOlzjDwBVhXXKohdmDP8XQPhEwnesgRqB4ZmLZGeCiIaCjkZer_QWw17zXUuknWSyh7Woota5zTgCc79dUWjmqFYfVHllYAxKef1NCKuNHORVpOJzh2BTOsq11d929vdPZPiu3VMjsEZs8mGHbfSYFof3doR8cZl75VAwOAeEXPl6u-hCJLD58cgPKRXw/w645-h362/image.png": "",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrF_oeojZRQRRTq8ZZgmiRoAsaPRwV2slvmQsZC_SeixLNtRRZuQUrlwBzEDt6sh9DlAH0TG28TgIBfhkXH8j2SFYTOBPQr2OT1kGKNa7ehV0OBBbX4tTORrjmZ-HoHuKblcChlYzN9IPISkicWdVYzFZQ4waYQ87MhyZUUCNTSZFlmXNGmLsKFeKT9zAa/w640-h427/image.png": "Feijão",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwJYCk-y2mFBVy0_EtojT-q-RNWXdDvhhwOx3rVfVXE7PYIhPRC8ywcqXhEjvafkIs1rMB8LMgF6vM1K38kHuyclASIaxiV3WMN5tKkHstjGRnrh8Suy0kdea-xu20r1ncPGzrBWGSMb6lW18nDWLUL9iCf4b-K36Oz4EBjR3oVI_2HnQlYsOWOHWvNDCR/w640-h426/image.png": "Ovos",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnkRAL2qDXnqsQvt7Tt5qiLO2ZAlEKxQqTuh_OMBkeLL-e_JbJSNsTj47QEWKVNlZrmMBCmZwOlTegUXUT4k1nyZWbMUhtqJ4xQ0bFf9-t99hwGCXQ49bXSDhTOi0zA3nOgaZSBqYp6C0AJxcauywjbAt0yENeGbq_Vn7t0saVD8L-6jzJaSiFaUQgnHlL/w640-h426/image.png": "Iogurte natural",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeuROHop7iXDj7LK9jxOMzr17kG8JIJ3Gw0LdSeyGjy9RNRGHvgR5K_Qqy-ZnT-0_-Pdkwf4Vv2SgrE-iwLS7KbjPjZpr_nJQLPDsDUpnthibwTWSGyLHAESgidgTzsWt92zzqKKscrHVAumfn4s5pM9Gm6GMX8-sYCsJOcJNvfSBhKL8cYuW6XbRkxpS4/w640-h426/image.png": "Aveia",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDMbDn1OEWImQ1kkmhB7r1vFtr3rQQkfuJ7Qb3gCYAUIGAODt8pi5TbCEmsEEjoahkSMljTajH7nUBvSevwQjFMTOtiWzGuRaz5YQs3dJmvsQB8zi897ShpUiq6LvT2mNowJ0CLk7OF9rl_S8P_0YlxgbAkeS3pdbS9PuW3Tkf7V3PL7HhAU9ZsrekVNA1/s1600/image.png": "Frutas inteiras",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBnE4WRm8tZB9np9n8fxLA6yRQ6NDw8fr7woWrFIiEa3cyjSkQbARaS_jpSyxjEZnWQ7IsDcLAxL_0VRErMPsZX_dYze54U3BPDl-rvpI6FrnUplVwgLOAx1PH5mZ3MB0pva510iLixsiwxb4Bldjfb41DJCTNBur-aNrybD78Mif6KxUm5znH7DfePGaa/w640-h426/image.png": "Verduras e legumes",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgx2Cje3txbTyOZNw1r1VzxLHbeP7_EsONQQaoTekOieKquPzWE8sQyRVdrqwuEXOYv_mogVhZ2IwhZGqjzOriXUeZFBD7JEjfGL2gA5bKIj2ZSxyMRZ1kuoL9c4RN8Qop_dPNZmHQNE3uR5hsUFNr3uyzQuQpsMM-zj8HixGQjJajbePp2dUaJKSn8zI3E/s1600/image.png": "Batata",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfoOYzijge-7bYS_T_QUyXttSyGcn4fcSwTCa8_yHLfBcjjFEbAKGzqxrYyr9Rw3xod4Yxpn0kBCSpJ1kqma-jrkbOYeLSI4C9UZ__B9Yr9mgtob_eU6Ouv8WaeQChgrfrD_pH3yMepvgfWZlSCW6KDrmQnTWk5q3BzkdO0-BKtHn0c_wtlUOhBp1uUtoZ/s1600/image.png": "Frango",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgs1388rup3HlaBYiRD9uuF62yD44FBAHHnM7x-UIheL1RFWNWZ0MFIy8hTMtT5WXhMuzb6iUxzbsS59RcZMRmz3ck13EKSTVqfBbbPaujvUAUPNkYnGOEpHyjwox4ZUxZXTifocUtqCkqsf1iNSAVbmNEYDP-vAEs_i9Mp6SK722KBDvQDWEmFoB63rET-/s1600/image.png": "Sardinha",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCNhO6-ALj24_3e6w27FU6Yv3-hjvlkcYNoe8GPsNSGKP7ktuDSSmUJooJLPM3cUGACVWV1_wAgNnWvInLAj1fUZhPBfFJ4I09BIJ1Fp0DNYOpHpIb8IZZ4C-5Ul014ozMFK0VWCGjcKhKZmuyn0XPrCW14EfnKzK6icUrb_I-uziCqnDkumWM_RKJh5iB/w640-h426/image.png": "Pipoca",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAdAheDZDp19eDt7FVJWVFMljt7bTA2lqQH4hIF9I6OZh0B7sk4UY_H082X7S-yi_gYb0x3F2i1-Tnwq6PIeYiHbyolaqVaWZVQ8eM23QHuSG-OqaBwd-LCs13UwBtUvD97vjm23yEUza1_CvLNlwVaQv1LJ8SztE8ZAz75banP8Zqz12uCj-_zcfvVxel/s1600/image.png": "",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSB9kL-TEqJsXDC18ifSEHWSDAXlZDFQPfY-Rf_RnwhpiLkpPrdwt5duAD9EZnT1IoHOhKogzpjxT_4a18m8INrTso0vDqYMakyu0EPa6fqwd1uF7ywA24dJ80Yl1jVj5Xrhdbe7QegW0irUHfZPPxMaeuRwuekNn6WtFT59dDfwQxbW_mgvJTvKGeZz51/w500-h333/image.png": "",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEit9XaaRM3uSSkHILpm47hsx6ps-6ZdlF4yFA6RIk3VAX_sZEkCfzpWMPnC-nq9gxOwJIEOi4LZ3LaBUBMmxBjpNtf3XgJflv7zAKe0RgcaVzEztAIiDIEjafVE1_OMeNgYdB6qbYdlxwjMSwxlW_XwQPoSrkJeyxOLJoApn5GjjfHSf6eb90irQkx9Pxs8/s1600/image.png": "Ilustração sobre a ação da tirzepatida nos sinais de GIP e GLP-1",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNfmalW5tg8Q4RFEqykJhxZJvuGeYpdvRkhOmRuAOlqObOFzLFvOx1fLoezsQhkJ2F8Rc67EOxQPOpEZZ8s0uE8j9pAl6g9UtGgv8tOKWyVwHIDBPhmsffzfryTi9gtSUVx3DR-zy5eQHPpCGMgXC89ExR1LyHQU9Rzgkio8FAkZuZSshCl31q6OKbUz4Q/w556-h291/0b338a1f-6d4e-4abf-b904-d40b94022c3f.png": "",
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigM3AkhVlM3oomGVEKt3TZMcIIXkXohjvUDtD5uGkTRDvyc31oa0GpNnTQD-p9tJa_XJmCGHfbq5an1dqEQf8LuVbYy8Byk_TOfL8mWqcf2n-dccH8XbsZTk6UzDlJKORlv-v_tldHFqBmWfKY7OaFE4hwZBql0mgeAirgX83A-nyxaEUQvj4E7Uuun0Kz/s320/caneta-azul.jpg": ""
+}
+
+// Preserve supplied alternative text; use source-keyed editorial labels, never image order.
+function withBloggerImageAlts(html) {
+  return html.replace(/<img\b[^>]*>/gi, tag => {
+    const src = tag.match(/\ssrc\s*=\s*["']([^"']*)["']/i)?.[1]
+    const alt = tag.match(/\salt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+    if (alt && (alt[1] ?? alt[2]).trim()) return tag
+    const label = bloggerImageAlts[src]
+    if (label === undefined && alt) return tag
+    const replacement = ' alt="' + esc(label ?? '') + '"'
+    return alt ? tag.replace(alt[0], replacement) : tag.replace(/<img\b/i, '<img' + replacement)
+  })
+}
+
 export const articles = [
   {
     slug: 'como-emagrecer-sem-passar-fome',
@@ -295,7 +327,7 @@ function renderBlogger(post) {
     labels+'<h1>'+esc(post.title)+'</h1>'+
     '<div class="svc-author-mini"><img src="/img/hericles-ferreira-retrato-perfil.webp" alt="Retrato profissional de Hericles Ferreira" width="82" height="82" decoding="async">'+
     '<p><strong><a href="/sobre-hericles-ferreira/">Hericles Ferreira</a></strong><br>Nutricionista, CRN-10 12284 · Pós-graduado em Metabolismo e Emagrecimento'+(published?'<br><small>Publicado em '+published+'</small>':'')+'</p></div></div></section>'+
-    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article blogger-article">'+sanitizeBloggerHtml(post.contentHtml)+'</div></div></section>'+
+    '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article blogger-article">'+withBloggerImageAlts(sanitizeBloggerHtml(post.contentHtml))+'</div></div></section>'+
     renderBloggerRelated(post)+
     renderArticleAuthor()+
     renderArticleCta()+
