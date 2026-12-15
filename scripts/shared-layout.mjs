@@ -27,7 +27,7 @@ export function sharedFooter() {
         '<img src="/img/logo-preta.png" alt="Hericles Nutricionista" width="2000" height="500" decoding="async">'+
         '<p>Hericles Ferreira | Nutricionista<br>CRN-10 12284<br>Atendimento presencial em Joinville e consultoria online.</p>'+
         '<address>Rua Areia Branca, 1035, Jardim Iririú, Joinville/SC, CEP 89224-090</address>'+
-        '<a class="track-maps" href="https://www.google.com/maps/search/?api=1&query=Rua+Areia+Branca%2C+1035%2C+Jardim+Iririu%2C+Joinville%2C+SC" target="_blank" rel="noopener noreferrer">Como chegar ao consultório</a>'+
+        '<a class="track-maps" href="https://www.google.com/maps/place/H%C3%A9ricles+Nutricionista/data=!4m2!3m1!1s0x94deafbbe73adda7:0x71e29af857709780" target="_blank" rel="noopener noreferrer">Como chegar ao consultório</a>'+
       '</div>'+
       '<div class="site-footer__links">'+
         '<h4>Explore</h4>'+
