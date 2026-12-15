@@ -1391,3 +1391,11 @@ body { background:#fff;color:#1d1d1f;font-family:Inter,Arial,sans-serif;line-hei
 .hero__rotator-word { display:block; height:1.12em; line-height:1.12em; white-space:nowrap; animation:heroWordEnter .48s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes heroWordEnter { from {transform:translateY(100%);opacity:0} to {transform:translateY(0);opacity:1} }
 @media(prefers-reduced-motion:reduce) { .hero__rotator-word {animation:none; height:auto;} }
+
+
+/* Mobile: FAQ enxuto conforme seleção editorial */
+@media(max-width:640px) {
+  .faq-item--mobile-hidden {
+    display:none;
+  }
+}
