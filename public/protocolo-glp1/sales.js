@@ -30,7 +30,8 @@ if (gallery && previous && next && galleryPosition) {
     const starts = positions()
     const index = currentPhoto()
     const step = starts[1] - starts[0]
-    const count = Math.max(1, Math.floor((gallery.clientWidth + 1) / step + .04))
+    const gap = step - photos[0].getBoundingClientRect().width
+    const count = Math.max(1, Math.floor((gallery.clientWidth + gap + 1) / step))
     previous.disabled = gallery.scrollLeft <= 1
     next.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2
     const firstVisible = next.disabled ? Math.max(1, photos.length - count + 1) : index + 1
