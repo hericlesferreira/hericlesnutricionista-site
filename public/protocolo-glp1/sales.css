@@ -117,3 +117,62 @@ footer p, .legal { font-size: .875rem; }
   .guarantee { grid-template-columns: 92px 1fr; align-items: center; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+
+/* Composição editorial: fotografia sem moldura, integrada ao fundo do hero. */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-grid { position: static; display: block; }
+.hero-photo { position: relative; width: calc(100% + 2 * var(--side)); margin-inline: calc(-1 * var(--side)); height: clamp(270px, 76vw, 390px); border-radius: 0; }
+.hero-photo img { max-width: none; width: 135%; margin-left: -35%; height: 100%; object-fit: cover; object-position: 85% 43%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, #242424 100%); pointer-events: none; }
+.hero-copy { position: relative; z-index: 1; margin-top: -1.85rem; }
+.hero h1 { font-size: clamp(1.9rem, 8.2vw, 2.125rem); letter-spacing: -.045em; line-height: 1.1; }
+.hero-lead { max-width: 37rem; }
+.hero .micro { text-align: center; }
+.pain-layout { max-width: 72rem; }
+.pain-copy { margin-top: 1.15rem; }
+.pain-layout .statement { margin-top: 1.65rem; padding: 1.5rem 0 0; }
+.mechanism-copy { max-width: 48rem; }
+.steps li { border: 1px solid rgb(0 0 0 / .08); background: #f3f3f3; }
+.offer { max-width: 72rem; }
+.offer-price { padding-top: 1.5rem; }
+.authority { max-width: 63rem; gap: 1.75rem; }
+.authority-photo { width: 174px; height: 174px; }
+.authority-copy h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); margin-bottom: .8rem; }
+.about-section { padding-bottom: var(--section); }
+.patient-section { background: var(--white); }
+.patient-intro { max-width: 55rem; margin-bottom: 1.5rem; }
+.patient-intro p { color: #444; font-size: 1rem; }
+.patient-gallery { display: grid; grid-auto-columns: min(82%, 320px); grid-auto-flow: column; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: .65rem; scrollbar-width: thin; scrollbar-color: #999 #f3f3f3; }
+.patient-photo { margin: 0; background: #f3f3f3; border-radius: 12px; overflow: hidden; scroll-snap-align: start; }
+.patient-photo img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.gallery-nav { display: flex; gap: .85rem; justify-content: center; align-items: center; margin-top: 1rem; }
+.gallery-nav button { width: 44px; height: 44px; border: 1px solid rgb(0 0 0 / .15); border-radius: 50%; background: white; color: #242424; font: 700 1.65rem/1 system-ui,sans-serif; cursor: pointer; }
+.gallery-nav button:disabled { opacity: .35; cursor: default; }
+.gallery-position { font-size: .875rem; }
+@media (min-width: 768px) {
+  .hero { min-height: 640px; display: flex; align-items: center; padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .hero-grid { display: block; }
+  .hero-copy { margin: 0; width: 54%; max-width: 615px; }
+  .hero h1 { font-size: clamp(2.1rem, 3.5vw, 3rem); }
+  .hero-photo { position: absolute; inset: 0 0 0 auto; width: 68%; height: 100%; margin: 0; z-index: -1; }
+  .hero-photo img { width: 100%; margin: 0; height: 100%; object-position: 100% 47%; }
+  .hero-photo::after { background: linear-gradient(90deg, #242424 0%, rgb(36 36 36 / .94) 14%, rgb(36 36 36 / .48) 40%, transparent 67%), linear-gradient(0deg, rgb(36 36 36 / .22), transparent 40%); }
+  .hero .micro { width: max-content; max-width: 100%; text-align: left; }
+  .pain-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem 5rem; align-items: start; }
+  .pain-copy { margin-top: 0; }
+  .pain-layout .statement { grid-column: 1/-1; max-width: 62rem; margin-inline: auto; width: 100%; }
+  .mechanism-copy { max-width: none; display: grid; grid-template-columns: .9fr 1.1fr; gap: 1rem 4rem; align-items: start; }
+  .mechanism-copy h2 + p { margin: 0; }
+  .mechanism-copy h3 { grid-column: 1/-1; margin: 1rem 0 0; }
+  .offer { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); align-items: center; gap: 3rem; }
+  .offer-price { margin: 0; padding: 1rem 0 1rem 2rem; border-left: 1px solid rgb(255 255 255 / .16); }
+  .offer-price .button { min-width: 0; width: 100%; }
+  .authority { grid-template-columns: 230px 1fr; gap: 3rem; }
+  .authority-photo { width: 230px; height: 230px; }
+  .patient-gallery { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; overflow: visible; padding: 0; }
+  .gallery-nav { display: none; }
+}
+@media (max-width: 359px) {
+  .hero-photo { height: 245px; }
+  .hero-copy { margin-top: -1.4rem; }
+}
