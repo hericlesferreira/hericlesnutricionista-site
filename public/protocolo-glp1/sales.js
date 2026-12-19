@@ -27,10 +27,15 @@ if (gallery && previous && next && galleryPosition) {
     return positions().reduce((best, pos, i, all) => Math.abs(pos - x) < Math.abs(all[best] - x) ? i : best, 0)
   }
   function updateGallery() {
+    const starts = positions()
     const index = currentPhoto()
+    const step = starts[1] - starts[0]
+    const count = Math.max(1, Math.floor((gallery.clientWidth + 1) / step + .04))
     previous.disabled = gallery.scrollLeft <= 1
     next.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2
-    galleryPosition.textContent = `${next.disabled ? photos.length : index + 1} de ${photos.length}`
+    const firstVisible = next.disabled ? Math.max(1, photos.length - count + 1) : index + 1
+    const lastVisible = Math.min(photos.length, firstVisible + count - 1)
+    galleryPosition.textContent = `${count > 1 ? firstVisible + "–" + lastVisible : firstVisible} de ${photos.length}`
   }
   function navigateGallery(delta) {
     const index = Math.max(0, Math.min(photos.length - 1, currentPhoto() + delta))
