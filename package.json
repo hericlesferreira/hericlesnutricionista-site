@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build-static.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "local": "node scripts/local-watch.mjs"

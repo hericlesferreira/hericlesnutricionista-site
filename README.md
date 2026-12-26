@@ -20,8 +20,10 @@ Os arquivos finais ficam na pasta `dist/`.
 Conecte este repositório a um Worker chamado `hericlesnutricionista-site` em Workers Builds.
 
 - Branch de produção: `main`
-- Build: `npm run build`
-- Deploy: `npx --yes cf@1.0.0-rc.8 deploy ./dist`
+- Build (Node.js 22.18+): `npm run build:cloudflare`
+- Deploy: `npx --yes cf@1.0.0-rc.8 deploy --prebuilt`
+
+O [roteiro do checkout sandbox](checkout/README.md) fica separado da configuração do Worker de produção.
 
 Antes de alterar o DNS, teste a URL do Worker. Confira a home, os serviços, os
 artigos, `/robots.txt` e `/sitemap.xml`. Uma URL inexistente deve retornar 404.
