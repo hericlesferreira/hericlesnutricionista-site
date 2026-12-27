@@ -569,7 +569,7 @@ export default function App() {
             <p>Sou Hericles Ferreira, nutricionista em Joinville/SC, formado pela Católica-SC e pós-graduado em Metabolismo e Emagrecimento pela Faculdade Uniguaçu.</p>
             <p>Apaixonado por comida e pelos momentos que envolvem comida, minha relação com a nutrição começou em um processo muito pessoal. Quando precisei de ajuda para emagrecer, encontrei muitas informações divergentes na internet e me deparei com profissionais que me passavam dietas irreais e promessas vazias. Por isso, aprofundei meus estudos em bioquímica, fisiologia, doenças metabólicas e composição corporal.</p>
             <p>Hoje minha missão é simples: <strong>ajudar você a emagrecer, ganhar massa magra e sustentar resultados com estratégia, clareza e sem terrorismo nutricional.</strong></p>
-            <p>Se esse é o seu objetivo, veja como funciona o <a href="/nutricionista-emagrecimento-joinville/"><u>acompanhamento para emagrecimento em Joinville</u></a>.</p>
+            <p>Veja como funciona o <a href="/nutricionista-emagrecimento-joinville/"><u>acompanhamento para emagrecimento em Joinville</u></a> ou a <a href="/nutricionista-esportivo-joinville/"><u>consulta de nutrição esportiva em Joinville</u></a>, conforme seu objetivo.</p>
             <div className="sobre__creds">
               <span>📋 CRN-10 12284</span>
               <span>🎓 Pós em Metabolismo e Emagrecimento</span>
@@ -668,6 +668,8 @@ export default function App() {
             <h2>Explore</h2>
             <a href="#como-funciona">Atendimentos</a>
             <a href="/nutricionista-emagrecimento-joinville/">Emagrecimento</a>
+            <a href="/nutricionista-esportivo-joinville/">Nutrição esportiva</a>
+            <a href="/acompanhamento-nutricional/">Acompanhamento nutricional</a>
             <a href="/consultoria-nutricional-online/">Consultoria online</a>
             <a href="/sobre-hericles-ferreira/">Sobre mim</a>
             <a href="/artigos/">Artigos</a>
