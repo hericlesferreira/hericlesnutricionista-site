@@ -210,11 +210,12 @@ const pages = [
   {
     slug: 'nutricionista-emagrecimento-joinville',
     nav: 'Emagrecimento',
+    localService: 'Acompanhamento nutricional presencial para emagrecimento em Joinville',
     title: 'Nutricionista para Emagrecimento em Joinville | Hericles Ferreira',
     description: 'Consulta para emagrecimento em Joinville, no Jardim Iririú, com Hericles Ferreira. Avaliação física, plano alimentar personalizado e check-ins semanais.',
     label: 'Consulta presencial no Jardim Iririú',
     heading: 'Nutricionista para emagrecimento em Joinville',
-    intro: 'Sou Hericles Ferreira, nutricionista com pós-graduação em Metabolismo e Emagrecimento. Na consulta presencial, a gente avalia sua rotina e sua composição corporal pra montar um plano alimentar que caiba na sua vida, inclusive com a comida que você gosta.',
+    intro: 'Sou Hericles Ferreira, nutricionista com pós-graduação em Metabolismo e Emagrecimento. Atendo no Jardim Iririú, em Joinville. Na consulta, avaliamos sua rotina e composição corporal para montar um plano que caiba na sua vida, com acompanhamento para perder gordura e manter os resultados sem dietas malucas.',
     benefits: [
       ['Plano alimentar individualizado', 'Estratégias para reduzir gordura corporal sem transformar cada refeição em uma lista de proibições.'],
       ['Acompanhamento de verdade', 'Check-ins semanais para identificar dificuldades, acompanhar a evolução e orientar ajustes no planejamento.'],
@@ -223,21 +224,25 @@ const pages = [
     sections: [
       ['Como funciona na prática?', 'Começamos entendendo seu histórico, alimentação, rotina e dificuldades. A partir da avaliação, desenvolvemos um plano alimentar personalizado, com acesso ao aplicativo Dietitian, suporte pelo WhatsApp e acompanhamento semanal.'],
       ['É preciso cortar arroz, pão ou sair da vida social?', 'Não existe uma proibição universal desses alimentos. O planejamento pode acomodar alimentos que você gosta e ocasiões sociais, considerando quantidades, frequência e suas necessidades.'],
+      ['Já emagreci e voltei a ganhar peso. Por onde começo?', 'O primeiro passo é entender o que tornou difícil manter a estratégia anterior. No acompanhamento, usamos os retornos e os check-ins para ajustar o plano e trabalhar hábitos que façam sentido na sua rotina.'],
+      ['Como acompanhamos a perda de gordura?', 'Na consulta presencial, usamos bioimpedância, dobras cutâneas e circunferências para avaliar a composição corporal. A evolução é interpretada junto com os hábitos e os relatos de cada paciente.'],
     ],
     faqs: [
       ['Preciso passar fome para emagrecer?', 'Não. O plano considera saciedade, preferências e adequação energética para buscar uma estratégia sustentável.'],
       ['Existe acompanhamento depois da consulta?', 'Sim. O acompanhamento nutricional inclui check-ins semanais, orientações e ajustes conforme a evolução e o plano contratado.'],
       ['Você atende presencialmente em Joinville?', 'Sim. O atendimento presencial acontece na Rua Areia Branca, 1035, Jardim Iririú, Joinville/SC.'],
+      ['Qual o valor da consulta de emagrecimento?', 'As condições do acompanhamento dependem da modalidade escolhida. Envie uma mensagem pelo WhatsApp para conhecer as opções e consultar a disponibilidade de horário.'],
     ],
   },
   {
     slug: 'nutricionista-esportivo-joinville',
     nav: 'Nutrição esportiva',
-    title: 'Nutricionista Esportivo em Joinville | Hipertrofia e Composição Corporal',
-    description: 'Nutrição esportiva em Joinville para musculação, hipertrofia, ganho de massa muscular e recomposição corporal. Planejamento ajustado à rotina e aos treinos.',
+    localService: 'Consulta de nutrição esportiva presencial em Joinville',
+    title: 'Nutricionista Esportivo em Joinville | Hericles Ferreira',
+    description: 'Nutricionista esportivo em Joinville, no Jardim Iririú. Avaliação física e planejamento alimentar para hipertrofia, definição muscular e desempenho nos treinos.',
     label: 'Nutrição esportiva em Joinville',
-    heading: 'Alimentação alinhada aos seus treinos e objetivos',
-    intro: 'Quer ganhar massa muscular, melhorar a composição corporal ou organizar a alimentação para os treinos? O meu acompanhamento e planejamento considera intensidade, frequência dos exercícios, rotina e preferências alimentares',
+    heading: 'Nutricionista esportivo em Joinville',
+    intro: 'Sou Hericles Ferreira, nutricionista em Joinville. No consultório do Jardim Iririú, organizamos sua alimentação de acordo com seus treinos, sua rotina e seu objetivo de hipertrofia, definição muscular ou desempenho. Não é preciso ser atleta para começar.',
     benefits: [
       ['Estratégia para hipertrofia', 'Ajuste da ingestão energética e de nutrientes de acordo com os objetivos e as necessidades individuais.'],
       ['Composição corporal', 'Acompanhamento de medidas, evolução física e sinais da rotina para orientar decisões ao longo do processo.'],
@@ -246,12 +251,14 @@ const pages = [
     sections: [
       ['Nutrição esportiva vai além dos suplementos', 'Antes de pensar em produtos, avaliamos o conjunto da alimentação: energia, proteínas, carboidratos, gorduras, hidratação e distribuição de refeições.'],
       ['Cutting e bulking sem extremismos', 'A estratégia pode ser direcionada para redução de gordura ou ganho de massa muscular, com metas realistas e adaptações conforme resposta individual.'],
-      ['Como é o acompanhamento?', 'A consulta presencial inclui avaliação nutricional e física. O acompanhamento permite revisar a adesão ao planejamento, a rotina de treinos e a evolução corporal.'],
+      ['Como é o acompanhamento?', 'A consulta presencial no Jardim Iririú inclui avaliação nutricional e física, com bioimpedância, dobras cutâneas e circunferências. Os retornos e os check-ins ajudam a ajustar a estratégia ao treino, à evolução corporal e à rotina.'],
+      ['Musculação, corrida ou treino recreativo?', 'A alimentação é pensada para o tipo de atividade, os horários, a frequência de treino e as preferências. Conversamos sobre refeições e hidratação antes e depois de treinar, sem transformar suplemento em obrigação.'],
     ],
     faqs: [
       ['Preciso usar whey para ganhar massa muscular?', 'Não necessariamente. A necessidade de suplementos depende da alimentação, da rotina e da avaliação individual.'],
       ['Atende quem está começando musculação?', 'Sim. A estratégia é adaptada tanto a iniciantes quanto a quem já treina regularmente.'],
       ['O atendimento é apenas para atletas?', 'Não. Pessoas que praticam atividade física e desejam melhorar a alimentação e a composição corporal também podem se beneficiar.'],
+      ['Como agendar uma consulta de nutrição esportiva em Joinville?', 'O atendimento presencial é na Rua Areia Branca, 1035, Jardim Iririú. Envie uma mensagem pelo WhatsApp para conversar sobre seu objetivo e conhecer as opções de acompanhamento.'],
     ],
   },
   {
@@ -317,7 +324,7 @@ function render(p) {
   const schema = {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', '@id': url + '#webpage', name: p.title, description: p.description, url, inLanguage: 'pt-BR', isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#professional' }, mainEntity: { '@id': url + '#service' }, breadcrumb: { '@id': url + '#breadcrumbs' } },
-      { '@type': 'Service', '@id': url + '#service', name: p.nav, description: p.description, serviceType: p.nav, url, provider: { '@id': origin + '/#business' }, areaServed: [{ '@type': 'City', name: 'Joinville' }, { '@type': 'Country', name: 'Brasil' }] },
+      { '@type': 'Service', '@id': url + '#service', name: p.localService || p.nav, description: p.description, serviceType: p.localService || p.nav, url, provider: { '@id': origin + '/#business' }, areaServed: p.localService ? { '@type': 'City', name: 'Joinville' } : [{ '@type': 'City', name: 'Joinville' }, { '@type': 'Country', name: 'Brasil' }] },
       { '@type': 'Person', '@id': origin + '/#professional', name: 'Hericles Ferreira', jobTitle: 'Nutricionista', identifier: 'CRN-10 12284', url: origin + '/sobre-hericles-ferreira/', image: origin + '/img/hericles-ferreira-retrato-perfil.webp', sameAs: ['https://www.instagram.com/nutrihericles/'] },
       { '@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: origin + '/' }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] },
     ]
@@ -371,11 +378,11 @@ ${homeLayoutSlugs.has(p.slug) ? `
 </div><img class="svc-hero-photo" src="${photo.hero}" alt="${esc(photo.heroAlt)}" width="380" height="480" fetchpriority="high" decoding="async"></div></section>`}
 ${p.slug === 'consultoria-nutricional-online' ? renderOnlineJourney() : (p.slug === 'nutricionista-esportivo-joinville' ? renderSportsJourney() : (p.slug === 'nutricionista-emagrecimento-joinville' ? renderHomeJourney() : (p.slug === 'acompanhamento-nutricional' ? renderFollowupJourney() : '')))}
 ${(p.slug === "consultoria-nutricional-online" || p.slug === "acompanhamento-nutricional") ? "" : `<section class="svc-section"><div class="svc-wrap"><p class="svc-kicker">O que você encontra</p><h2>Estratégia adaptada à sua realidade</h2><div class="svc-grid">${p.benefits.map(card).join('')}</div></div></section>`}
-${homeLayoutSlugs.has(p.slug) ? '' : `<section class="svc-section svc-muted"><div class="svc-wrap svc-narrow">${sections}<figure class="svc-support-image"><img src="${photo.support}" alt="${esc(photo.supportAlt)}" loading="lazy" decoding="async" width="320" height="420"><figcaption>Hericles Ferreira · Atendimento nutricional individualizado</figcaption></figure></div></section>`}
+${p.localService ? `<section class="svc-section svc-muted"><div class="svc-wrap svc-narrow">${sections}<p><a class="svc-more-link" href="/acompanhamento-nutricional/">Conheça o acompanhamento nutricional e como funcionam os retornos →</a></p><a class="svc-button track-agendar" href="${contact(p.nav)}">Agendar consulta em Joinville</a></div></section>` : homeLayoutSlugs.has(p.slug) ? '' : `<section class="svc-section svc-muted"><div class="svc-wrap svc-narrow">${sections}<figure class="svc-support-image"><img src="${photo.support}" alt="${esc(photo.supportAlt)}" loading="lazy" decoding="async" width="320" height="420"><figcaption>Hericles Ferreira · Atendimento nutricional individualizado</figcaption></figure></div></section>`}
 ${p.slug === 'nutricionista-esportivo-joinville' ? renderSportsResults() : (p.slug === 'nutricionista-emagrecimento-joinville' || p.slug === 'consultoria-nutricional-online' ? renderHomeResults() : renderTransformations(p))}
 ${renderArticlesSection(p)}
-${p.slug === 'nutricionista-emagrecimento-joinville' ? renderHomeFaq(contact(p.nav)) : ((p.slug === 'nutricionista-esportivo-joinville' || p.slug === 'consultoria-nutricional-online') ? renderStyledFaq([...homeFaqs, ...p.faqs], contact(p.nav)) : (p.slug === 'acompanhamento-nutricional' ? renderStyledFaq(homeFaqs, contact(p.nav)) : `<section class="svc-section"><div class="svc-wrap svc-narrow"><p class="svc-kicker">Dúvidas frequentes</p><h2>Perguntas sobre ${esc(p.nav.toLowerCase())}</h2><div class="svc-faq">${questions}</div></div></section>`))}
-${homeLayoutSlugs.has(p.slug) ? '' : `<section class="svc-section svc-muted"><div class="svc-wrap"><p class="svc-kicker">Outros atendimentos</p><h2>Conheça também</h2><div class="svc-more">${other}</div></div></section>`}
+${p.slug === 'nutricionista-emagrecimento-joinville' ? renderStyledFaq([...p.faqs, ...homeFaqs], contact(p.nav)) : ((p.slug === 'nutricionista-esportivo-joinville' || p.slug === 'consultoria-nutricional-online') ? renderStyledFaq([...p.faqs, ...homeFaqs], contact(p.nav)) : (p.slug === 'acompanhamento-nutricional' ? renderStyledFaq(homeFaqs, contact(p.nav)) : `<section class="svc-section"><div class="svc-wrap svc-narrow"><p class="svc-kicker">Dúvidas frequentes</p><h2>Perguntas sobre ${esc(p.nav.toLowerCase())}</h2><div class="svc-faq">${questions}</div></div></section>`))}
+${homeLayoutSlugs.has(p.slug) && !p.localService ? '' : `<section class="svc-section svc-muted"><div class="svc-wrap"><p class="svc-kicker">Outros atendimentos</p><h2>Conheça também</h2><div class="svc-more">${other}</div></div></section>`}
 ${homeLayoutSlugs.has(p.slug) ? renderHomeLocation(contact(p.nav)) : `<section class="svc-end"><div class="svc-wrap"><h2>Seu planejamento começa com uma conversa</h2><p>Atendimento presencial em Joinville, na ${esc(address)}, e modalidades online conforme o serviço.</p><a class="svc-button track-whatsapp" href="${contact(p.nav)}">Conversar sobre meu objetivo</a></div></section>`}
 </main>${sharedFooter()}
 </body></html>`

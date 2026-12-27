@@ -201,9 +201,12 @@ function renderArticleAuthor() {
   '</section>'
 }
 
-function renderArticleCta() {
+function renderArticleCta(servicePath = '/nutricionista-emagrecimento-joinville/') {
+  const sports = servicePath === '/nutricionista-esportivo-joinville/'
+  const serviceLabel = sports ? 'Nutricionista esportivo em Joinville' : 'Nutricionista para emagrecimento em Joinville'
   return '<section class="svc-end article-standard-cta"><div class="svc-wrap">'+
     '<p>Atendimento presencial em Joinville e consultoria nutricional online, conforme a necessidade de cada pessoa.</p>'+
+    '<p><a class="svc-more-link" href="'+esc(servicePath)+'">'+esc(serviceLabel)+' — conheça o atendimento presencial</a></p>'+
     '<a class="svc-button track-whatsapp" href="'+contact+'">Conversar sobre meu objetivo</a>'+
   '</div></section>'
 }
@@ -263,7 +266,7 @@ function render(article) {
     '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article"><p>'+esc(article.summary)+'</p></div>'+sections+'<p><a class="svc-more-link" href="'+esc(article.relatedService)+'">'+esc(article.relatedLabel)+'</a></p></div></section>'+
     '<section class="svc-section svc-muted article-references"><div class="svc-wrap svc-narrow"><p class="svc-kicker">Referências</p><h2>Referências utilizadas</h2><p>Conteúdo educativo de Hericles Ferreira, CRN-10 12284. As orientações gerais não substituem avaliação nutricional ou médica individual. Não há garantia de resultados específicos.</p><ul class="ed-references">'+refMarkup(article.refs)+'</ul></div></section>'+
     renderArticleAuthor()+
-    renderArticleCta()+
+    renderArticleCta(article.relatedService)+
     '</article></main>'+sharedFooter())
 }
 // Complementos editoriais do site, sem alterar o conteúdo importado do Blogger.
@@ -330,7 +333,7 @@ function renderBlogger(post) {
     '<section class="svc-section article-reading"><div class="svc-wrap svc-narrow"><div class="svc-article blogger-article">'+withBloggerImageAlts(sanitizeBloggerHtml(post.contentHtml))+'</div></div></section>'+
     renderBloggerRelated(post)+
     renderArticleAuthor()+
-    renderArticleCta()+
+    renderArticleCta(/hipertrofia|massa muscular|esportiv|muscula[cç][aã]o/i.test(post.title) ? '/nutricionista-esportivo-joinville/' : '/nutricionista-emagrecimento-joinville/')+
     '</article></main>'+sharedFooter())
 }
 
